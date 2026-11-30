@@ -1,0 +1,1 @@
+Subir los archivos y la carpeta assets a la raíz del repositorio. Conservar CNAME, ningen.html y las páginas individuales. index.html reemplaza la portada anterior. Las rutas de los personajes se ajustaron a los nombres visibles en GitHub. No se ha probado el despliegue.
