@@ -1,0 +1,33 @@
+NINGEN — Historia desplegable
+
+PARA ACTUALIZAR TU WEB EXISTENTE
+1. Descomprime este ZIP.
+2. Sube desde la carpeta web estos archivos a la misma carpeta del index.html de tu sitio:
+   historia.html
+   historia.css
+   historia.js
+   historia-contenido.js
+   assets/historia/ (carpeta completa)
+3. Si te pregunta, reemplaza historia.html. No necesitas reemplazar index.html, ningen.css ni ningen.js.
+4. Abre www.ningen.cl/historia.html y actualiza con Ctrl+F5.
+
+La carpeta web también incluye la última base de la web disponible como respaldo.
+
+FUNCIONAMIENTO
+- Todo el recuadro del capítulo es un botón.
+- El capítulo se despliega desde ese botón hacia el espacio grande del paisaje, a la izquierda.
+- Pulsar nuevamente el mismo botón cierra el capítulo.
+- Otro botón cambia el capítulo. Escape o la X cierran el lector.
+- A− y A+ aparecen solamente al abrir la lectura y ajustan el tamaño de las páginas.
+- No requiere servidor de aplicaciones, instalación ni dependencias externas.
+
+CONTENIDO INCLUIDO
+15 capítulos del archivo Ningen_Libro_CON_PORTADA.pdf disponible.
+Las páginas se muestran como imágenes del PDF original, sin reescribir sus textos.
+Los diseños PNG antiguos encontrados tienen numeración y títulos distintos al PDF; no se mezclaron con él.
+Si los diseños definitivos son otros archivos, reemplaza las rutas de pages en historia-contenido.js por sus imágenes.
+El fondo reutiliza un recorte del paisaje aprobado; no se generaron renders nuevos.
+
+VALIDACIÓN
+Sintaxis JavaScript y referencias de archivos locales verificadas.
+La prueba automatizada de navegador no pudo ejecutarse porque el entorno no dispone del ejecutable Chromium.
