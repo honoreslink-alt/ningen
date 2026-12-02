@@ -56,14 +56,14 @@ function loadFigure() {
  errorPanel.hidden = true; loadingMessage.hidden = false;
  loadingMessage.textContent = 'Preparando tu figura…';
  viewer.removeAttribute('src');
- viewer.setAttribute('src', `assets/tienda/modelos/${selected.id}.glb`);
+ viewer.setAttribute('src', `${selected.id}.glb`);
  loadTimer = setTimeout(() => {
   if (!viewer.loaded) showError('La carga está tardando. Puedes reintentar o consultar por WhatsApp.');
  }, 45000);
 }
 function selectFigure(figure, scroll = false) {
  selected = figure;
- stage.style.setProperty('--art', `url("assets/tienda/fondos/${figure.id}.webp")`);
+ stage.style.setProperty('--art', `url("${figure.id}.webp")`);
  stage.style.setProperty('--tone', figure.tone);
  for (const selector of ['#stage-name', '#product-name']) document.querySelector(selector).textContent = figure.name;
  document.querySelector('#stage-subtitle').textContent = figure.title;
@@ -78,7 +78,7 @@ function selectFigure(figure, scroll = false) {
 for (const figure of FIGURES) {
  const card = document.createElement('button'); card.type = 'button'; card.className = 'character-card'; card.dataset.figure = figure.id;
  card.setAttribute('aria-label', `Explorar figura 3D de ${figure.name}`); card.setAttribute('aria-pressed', 'false');
- const image = document.createElement('img'); image.src = `assets/tienda/fondos/${figure.id}.webp`; image.alt = ''; image.loading = 'lazy'; image.width = 240; image.height = 280;
+ const image = document.createElement('img'); image.src = `${figure.id}.webp`; image.alt = ''; image.loading = 'lazy'; image.width = 240; image.height = 280;
  const label = document.createElement('span'); label.textContent = figure.name;
  const small = document.createElement('small'); small.textContent = 'EXPLORAR FIGURA'; label.append(small);
  card.append(image,label); card.addEventListener('click', () => selectFigure(figure, true)); collection.append(card);

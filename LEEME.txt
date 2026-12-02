@@ -1,1 +1,13 @@
-Subir los archivos y la carpeta assets a la raíz del repositorio. Conservar CNAME, ningen.html y las páginas individuales. index.html reemplaza la portada anterior. Las rutas de los personajes se ajustaron a los nombres visibles en GitHub. No se ha probado el despliegue.
+CORRECCIÓN DE RUTAS DE LA TIENDA
+
+Los modelos, imágenes y model-viewer.min.js ya están publicados junto a tienda.html.
+Este parche adapta las rutas a esa ubicación. No necesitas mover ni borrar nada.
+
+1. Descomprime este ZIP.
+2. En la raíz del repositorio de GitHub, junto a index.html y tienda.html,
+   usa Add file > Upload files y sube SOLO tienda.html y tienda-3d.js del ZIP.
+3. Confirma con Commit changes y espera que termine el despliegue de Pages.
+4. Abre https://ningen.cl/tienda.html y actualiza con Ctrl+F5.
+
+No subas la carpeta arreglo_rutas: sube los dos archivos que contiene.
+No reemplaces CSS, imágenes, modelos ni la carpeta assets.
