@@ -56,7 +56,7 @@ function loadFigure() {
  errorPanel.hidden = true; loadingMessage.hidden = false;
  loadingMessage.textContent = 'Preparando tu figura…';
  viewer.removeAttribute('src');
- viewer.setAttribute('src', `${selected.id}.glb`);
+ viewer.setAttribute('src', `figura-${selected.id}.glb`);
  loadTimer = setTimeout(() => {
   if (!viewer.loaded) showError('La carga está tardando. Puedes reintentar o consultar por WhatsApp.');
  }, 45000);

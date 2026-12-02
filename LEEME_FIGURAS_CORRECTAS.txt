@@ -1,0 +1,44 @@
+NINGEN - LAS FIGURAS PARA IMPRESIÓN QUE ENVIASTE
+
+INSTALAR SIN MOVER CARPETAS
+1. Descomprime este ZIP.
+2. En la RAÍZ de tu repositorio, junto a tienda.html, sube los 12 archivos
+   figura-*.glb y los dos archivos tienda.html y tienda-3d.js de este ZIP.
+3. Usa Commit changes y espera que termine el despliegue de GitHub Pages.
+4. Abre https://ningen.cl/tienda.html y actualiza con Ctrl+F5.
+
+Sube los archivos sueltos a la raíz, tal como tienes actualmente la tienda.
+NO subas la carpeta figuras_correctas ni pongas estos archivos en assets.
+No necesitas borrar los modelos anteriores. Los nuevos nombres figura-*.glb
+permiten distinguirlos y evitan que el navegador use los anteriores por caché.
+Conserva tienda-3d.css, los fondos .webp, logo.webp y model-viewer.min.js actuales.
+
+CONTENIDO
+Estos son los 11 STL y el GLB del Profesor que acabas de enviar, convertidos
+a GLB para el visor. Conservan bases, poses y esculturas de esos originales.
+Se generan copias optimizadas para web reduciendo la densidad de triángulos;
+no se modifican tus archivos originales de impresión ni se usan los modelos
+animados anteriores. Cada figura mantiene sus proporciones y se encuadra a
+una altura uniforme de 12 cm para la vista digital.
+El acabado blanco/negro, los fondos, el giro y los contactos se conservan.
+El pago con envío sigue pendiente y no se activa en esta entrega.
+
+ORIGINALES UTILIZADOS
+Archer(1).stl -> figura-arquero.glb
+Monje(1).stl -> figura-monje.glb
+ogre 3d model(1).stl -> figura-ogro.glb
+Patriarca(1).stl -> figura-patriarca.glb
+El Profesor(1).glb -> figura-profesor.glb
+Templario(1).stl -> figura-templario.glb
+umbral(1).stl -> figura-umbral.glb
+Faker(1).stl -> figura-faker.glb
+La Tejedora(1).stl -> figura-tejedora.glb
+la verdad(1).stl -> figura-verdad.glb
+Licanray(1).stl -> figura-licanray.glb
+One For Pubi(1).stl -> figura-oneforpubi.glb
+
+VERIFICACIÓN
+Doce GLB válidos y autocontenidos. Comparación de dimensiones antes/después
+de la conversión, control de orientación y renders de revisión de los doce.
+Pruebas de selección, acabado, rutas de modelos y contacto por WhatsApp.
+No se ha comprobado esta entrega en un navegador con WebGL ni en un teléfono.
