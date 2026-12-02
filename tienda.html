@@ -1,1 +1,43 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ningen | Tienda</title><link rel="stylesheet" href="ningen.css"><body><header><a href="index.html"><img src="assets/ningen/logo.webp" alt="NINGEN"></a><nav><a class="" href="index.html">Inicio</a><a class="" href="historia.html">Historia</a><a class="active" href="tienda.html">Tienda</a><a class="" href="descargar.html">Descargar</a></nav></header><main class="placeholder"><h1>Tienda</h1><p>Próximamente.</p><a class="btn" href="index.html">Volver al inicio</a></main><footer><img src="assets/ningen/logo.webp" alt="NINGEN"><p>NINGEN · Cada movimiento cambia el destino.</p></footer></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c0d"><meta name="description" content="Explora las figuras de NINGEN en 3D. Gíralas, descubre cada detalle y elige tu acabado blanco o negro. Figuras de 12 cm por $10.000 CLP.">
+<title>Figuras de colección | NINGEN</title>
+<link rel="stylesheet" href="tienda-3d.css">
+<script type="module" src="assets/tienda/vendor/model-viewer.min.js"></script>
+<script defer src="tienda-3d.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html" aria-label="NINGEN · Inicio"><img src="assets/tienda/logo.webp" alt="NINGEN" width="110" height="86"></a><nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="historia.html">Historia</a><a href="tienda.html" aria-current="page">Tienda</a><a href="descargar.html">Descargar</a></nav></header>
+<main>
+<section class="heading"><div><p class="eyebrow">DEL UNIVERSO A TUS MANOS</p><h1>Elige tu <em>leyenda.</em></h1></div><p>Doce personajes. Una colección.<br>Descubre cada figura desde todos sus ángulos.</p></section>
+<section class="showcase" aria-label="Explorador de figuras de colección">
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<div class="backdrop" id="backdrop" aria-hidden="true"></div><div class="atmosphere" aria-hidden="true"></div>
+<div class="stage-top"><span class="eyebrow">COLECCIÓN NINGEN</span><span class="live-mark">VISTA 3D INTERACTIVA</span></div>
+<div class="pedestal" aria-hidden="true"></div>
+<model-viewer id="figure-viewer" camera-controls touch-action="none" disable-pan shadow-intensity="0.7" shadow-softness="0.9" exposure="1.15" environment-image="neutral" camera-orbit="0deg 75deg 110%" min-camera-orbit="auto 0deg 35%" max-camera-orbit="auto 180deg 300%" field-of-view="32deg" interaction-prompt="none" loading="eager" reveal="auto" alt="Figura 3D de NINGEN; arrastra para girar y usa la rueda o dos dedos para acercar."><div slot="progress-bar" class="load-message" id="load-message">Preparando tu figura…</div></model-viewer>
+<div class="viewer-error" id="viewer-error" hidden><p>No pudimos cargar la figura 3D.</p><button type="button" id="retry">Reintentar</button></div>
+<div class="stage-bottom"><div><span class="eyebrow" id="stage-subtitle">EL BOSQUE GUARDA SU PULSO</span><h2 id="stage-name">El Arquero</h2></div><span class="height-mark">12 <small>CM</small></span></div>
+<div class="corner tl" aria-hidden="true"></div><div class="corner tr" aria-hidden="true"></div><div class="corner bl" aria-hidden="true"></div><div class="corner br" aria-hidden="true"></div>
+</div>
+<div class="viewer-toolbar" aria-label="Controles del visor"><div class="orbit-buttons"><button type="button" data-view="front" title="Vista frontal">Frente</button><button type="button" data-view="back">Espalda</button><button type="button" data-view="top">Arriba</button><button type="button" data-view="bottom">Debajo</button></div><div class="tools"><button type="button" id="rotate" aria-pressed="false">Giro automático</button><button type="button" id="reset" aria-label="Restablecer cámara">Restablecer</button><button type="button" id="fullscreen">Ampliar</button></div></div>
+<p class="gesture-hint">Arrastra en cualquier dirección para girar · Rueda o dos dedos para acercar.<br class="mobile-break"> Puedes desplazarte por la página fuera del visor.</p>
+</div>
+<aside class="product" aria-labelledby="product-name"><p class="eyebrow">FIGURA DE COLECCIÓN · FABRICACIÓN POR ENCARGO</p><h2 id="product-name">El Arquero</h2><p class="product-lore" id="product-lore"></p><div class="price">$10.000 <span>CLP / unidad</span></div>
+<fieldset class="finishes"><legend>Elige tu acabado</legend><label class="finish white"><input type="radio" name="finish" value="blanco" checked><span class="swatch"></span>Blanco</label><label class="finish black"><input type="radio" name="finish" value="negro"><span class="swatch"></span>Negro</label></fieldset>
+<p class="finish-note">Vista digital del acabado. La apariencia puede variar según la iluminación.</p>
+<dl class="details"><div><dt>Altura</dt><dd>12 cm</dd></div><div><dt>Material</dt><dd>Plástico · impresión 3D</dd></div><div><dt>Preparación del pedido</dt><dd>3 a 7 días hábiles desde la confirmación del pago</dd></div><div><dt>Despacho</dt><dd>Chilexpress desde Providencia. Se suma el tiempo de entrega del transportista.</dd></div></dl>
+<a class="contact-button" id="contact-seller" href="https://wa.me/56932332276" target="_blank" rel="noopener noreferrer">Contactar con vendedor</a><a class="email" href="mailto:honores.link@gmail.com">honores.link@gmail.com</a>
+<p class="shipping-note">El envío tiene costo adicional según destino. El pago de figura + envío en una sola compra estará disponible cuando terminemos de conectar la cotización.</p>
+</aside>
+</section>
+<section class="collection" aria-labelledby="collection-title"><div class="collection-heading"><div><p class="eyebrow">ENCUENTRA A TU PERSONAJE</p><h2 id="collection-title">La colección.</h2></div><p>Selecciona una figura para explorarla.</p></div><div class="character-grid" id="characters"></div></section>
+<section class="promise"><div><span class="eyebrow">TU FIGURA, A TU MANERA</span><h2>Blanco o negro.<br>El carácter permanece.</h2></div><p>Cada pieza representa un personaje de NINGEN. Explora el modelo, elige tu acabado y consúltanos por tu pedido.</p></section>
+</main>
+<footer><span>NINGEN · Cada movimiento cambia el destino.</span><a href="mailto:honores.link@gmail.com">Contacto</a></footer>
+<p class="sr-only" role="status" aria-live="polite" id="selection-status"></p>
+<noscript><p class="noscript">Activa JavaScript para explorar las figuras. Puedes escribirnos a honores.link@gmail.com.</p></noscript>
+</body></html>

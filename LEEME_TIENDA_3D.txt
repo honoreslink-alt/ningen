@@ -1,0 +1,68 @@
+NINGEN - TIENDA CON VISOR 3D
+
+CONTENIDO
+Doce modelos GLB originales del proyecto que enviaste; no son imágenes giratorias.
+Fondos con las ilustraciones originales de cada personaje, marco y nombre.
+Giro horizontal y vertical, zoom, vistas de frente/espalda/arriba/debajo,
+giro automático opcional, vista ampliada y acabado blanco/negro.
+Solo se carga el modelo seleccionado para evitar doce visores simultáneos.
+Compatible con controles de mouse y toque; requiere navegador con WebGL.
+
+INSTALACIÓN EN TU WEB ACTUAL
+1. Guarda una copia de tu tienda.html actual.
+2. Sube tienda.html, tienda-3d.css, tienda-3d.js y la carpeta assets de este ZIP
+   a la MISMA carpeta que contiene el tienda.html publicado.
+3. Combina assets con la carpeta existente; no borres tus otros recursos.
+4. Confirma los cambios en GitHub y espera a que termine el despliegue de Pages.
+5. Abre https://ningen.cl/tienda.html y actualiza la página.
+No cambia Inicio, Historia ni Descargar. No necesita una nueva carpeta web.
+Si tu tienda publicada proviene de web/, coloca allí estos archivos y assets.
+Los modelos son archivos necesarios: no subas solo el HTML.
+
+PROBAR LOCALMENTE
+Desde esta carpeta, abre una terminal y ejecuta:
+python -m http.server 8000
+Después abre http://localhost:8000/tienda.html
+No uses doble clic/file://, porque los navegadores pueden bloquear los GLB.
+
+DATOS DE LA TIENDA
+Figuras: 12 cm. Precio: $10.000 CLP por unidad. Acabados: blanco o negro.
+Preparación: 3 a 7 días hábiles desde la confirmación del pago.
+Chilexpress desde Providencia; el traslado se suma al plazo de preparación.
+Caja declarada para futura cotización: 15 x 15 x 8 cm.
+Peso provisional: 0,5 kg, pendiente de confirmar pesando un paquete completo.
+Contacto por WhatsApp: +56 9 3233 2276.
+Correo: honores.link@gmail.com.
+Cada botón de contacto incluye el personaje y el color seleccionados.
+
+PAGO Y ENVÍO
+No se ha conectado aún una cotización automática de Chilexpress ni el cobro
+conjunto con Mercado Pago. Por eso esta entrega permite consultar pedidos y
+NO muestra un botón que cobre solo los $10.000 sin incluir el envío.
+Tu link mpago.li no se usa para evitar un cobro incompleto.
+No se solicitan ni almacenan tarjetas, claves ni datos bancarios.
+
+VISUALIZACIÓN
+Los fondos son el arte original de cada personaje. La figura al frente es
+geometría real y la cámara puede moverse a ambos lados, arriba y debajo.
+La altura de 12 cm se informa como especificación del producto; los archivos
+se encuadran automáticamente y el visor no es una herramienta de medición.
+El cambio blanco/negro es una simulación del acabado y no modifica el archivo.
+El texto descriptivo se edita en FIGURES dentro de tienda-3d.js.
+La dirección ?figura=patriarca abre directamente ese personaje.
+
+VERIFICACIÓN
+Comprobados: sintaxis JS, rutas de recursos, 12 GLB válidos y autocontenidos,
+selección, enlaces directos, color persistente, mensajes de WhatsApp, botones
+de cámara y recuperación de error mediante pruebas de DOM.
+No fue posible hacer una revisión visual WebGL en esta sesión. Pendiente
+comprobar la iluminación/encuadre de los modelos y los gestos en navegador real.
+
+TERCEROS
+Visor: @google/model-viewer 4.1.0, incluido localmente.
+Sitio y documentación: https://modelviewer.dev/
+Origen: https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js
+Licencia en assets/tienda/vendor/model-viewer-LICENSE.txt.
+Se conservan los avisos de dependencias incluidos en el JavaScript original.
+Tipografías opcionales Cormorant Garamond y Manrope desde Google Fonts;
+si no hay conexión se usan Georgia y Arial.
