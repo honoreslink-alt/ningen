@@ -1,0 +1,28 @@
+NINGEN — FONDO OPCIONAL Y DESPLAZAMIENTO DEL VISOR 3D
+
+SUBIR A LA RAÍZ DEL REPOSITORIO
+historia.html
+historia.css
+historia.js
+historia-contenido.js
+historia-fondo.webp
+tienda.html
+tienda-3d.js
+
+Reemplaza los archivos existentes y agrega historia-fondo.webp junto a historia.html. Haz Commit changes y espera el despliegue. Se actualizan las versiones de CSS y JavaScript para evitar copias anteriores.
+
+HISTORIA
+Se conserva la ilustración de dinosaurios aprobada como fondo del libro para los 15 capítulos. No se generaron ilustraciones nuevas por capítulo ni se alteraron personajes. El fondo se muestra mediante una imagen real, con degradado para leer cómodamente. El botón Ocultar fondo deja la lectura negra; Mostrar fondo lo recupera. La preferencia se recuerda en el navegador. Los textos completos, índice móvil y tamaño de letra permanecen.
+
+TIENDA
+Clic izquierdo y arrastre: giro existente.
+Clic derecho y arrastre: desplazar arriba, abajo y a los lados.
+Rueda: zoom existente.
+Celular: un dedo gira, dos dedos juntos desplazan, pellizco acerca/aleja.
+Restablecer: vuelve a centrar y restablece la cámara.
+Para desplazar la página en celular, desliza fuera del área 3D.
+
+No contiene modelos GLB: conserva los doce actuales y sus bases lisas. No borres tienda.css, model-viewer.min.js, imágenes ni otros recursos de la web.
+
+VERIFICACIÓN
+Sintaxis de ambos JavaScript, referencias HTML y existencia del fondo comprobadas. Contenido de los 15 capítulos conservado. Los gestos utilizan las funciones nativas documentadas de model-viewer. No se pudo probar visualmente en navegador/teléfono en esta sesión; verificar tras publicar. No se ha publicado automáticamente.

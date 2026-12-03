@@ -6,8 +6,8 @@
 <title>Figuras de colección | NINGEN</title>
 <link rel="stylesheet" href="tienda-3d.css">
 <script type="module" src="model-viewer.min.js"></script>
-<script defer src="tienda-3d.js?v=bases2"></script>
-</head>
+<script defer src="tienda-3d.js?v=gestos4"></script>
+<style>.touch-help{display:none}@media(pointer:coarse){.mouse-help{display:none}.touch-help{display:inline}}model-viewer{min-height:320px}model-viewer:active{cursor:grabbing}@media(max-width:760px){model-viewer{height:55svh;min-height:320px;max-height:580px}.gesture-hint{font-size:14px;line-height:1.6}.viewer-controls button{min-height:44px;min-width:44px}}</style></head>
 <body>
 <header class="site-header"><a class="brand" href="index.html" aria-label="NINGEN · Inicio"><img src="logo.webp" alt="NINGEN" width="110" height="86"></a><nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="historia.html">Historia</a><a href="tienda.html" aria-current="page">Tienda</a><a href="descargar.html">Descargar</a></nav></header>
 <main>
@@ -18,13 +18,13 @@
 <div class="backdrop" id="backdrop" aria-hidden="true"></div><div class="atmosphere" aria-hidden="true"></div>
 <div class="stage-top"><span class="eyebrow">COLECCIÓN NINGEN</span><span class="live-mark">VISTA 3D INTERACTIVA</span></div>
 <div class="pedestal" aria-hidden="true"></div>
-<model-viewer id="figure-viewer" camera-controls touch-action="none" disable-pan shadow-intensity="0.7" shadow-softness="0.9" exposure="1.15" environment-image="neutral" camera-orbit="0deg 75deg 110%" min-camera-orbit="auto 0deg 35%" max-camera-orbit="auto 180deg 300%" field-of-view="32deg" interaction-prompt="none" loading="eager" reveal="auto" alt="Figura 3D de NINGEN; arrastra para girar y usa la rueda o dos dedos para acercar."><div slot="progress-bar" class="load-message" id="load-message">Preparando tu figura…</div></model-viewer>
+<model-viewer id="figure-viewer" camera-controls touch-action="none" disable-tap shadow-intensity="0.7" shadow-softness="0.9" exposure="1.15" environment-image="neutral" camera-orbit="0deg 75deg 110%" min-camera-orbit="auto 0deg 35%" max-camera-orbit="auto 180deg 300%" field-of-view="32deg" interaction-prompt="none" loading="eager" reveal="auto" alt="Figura 3D de NINGEN. Arrastra para girar; clic derecho y arrastre para desplazar. En celular, dos dedos para desplazar y pellizco para acercar."><div slot="progress-bar" class="load-message" id="load-message">Preparando tu figura…</div></model-viewer>
 <div class="viewer-error" id="viewer-error" hidden><p>No pudimos cargar la figura 3D.</p><button type="button" id="retry">Reintentar</button></div>
 <div class="stage-bottom"><div><span class="eyebrow" id="stage-subtitle">EL BOSQUE GUARDA SU PULSO</span><h2 id="stage-name">El Arquero</h2></div><span class="height-mark">12 <small>CM</small></span></div>
 <div class="corner tl" aria-hidden="true"></div><div class="corner tr" aria-hidden="true"></div><div class="corner bl" aria-hidden="true"></div><div class="corner br" aria-hidden="true"></div>
 </div>
 <div class="viewer-toolbar" aria-label="Controles del visor"><div class="orbit-buttons"><button type="button" data-view="front" title="Vista frontal">Frente</button><button type="button" data-view="back">Espalda</button><button type="button" data-view="top">Arriba</button><button type="button" data-view="bottom">Debajo</button></div><div class="tools"><button type="button" id="rotate" aria-pressed="false">Giro automático</button><button type="button" id="reset" aria-label="Restablecer cámara">Restablecer</button><button type="button" id="fullscreen">Ampliar</button></div></div>
-<p class="gesture-hint">Arrastra en cualquier dirección para girar · Rueda o dos dedos para acercar.<br class="mobile-break"> Puedes desplazarte por la página fuera del visor.</p>
+<p class="gesture-hint"><span class="mouse-help">Arrastra para girar · Clic derecho y arrastre para mover · Rueda para acercar.</span><span class="touch-help">Un dedo para girar · Dos dedos juntos para mover · Pellizca para acercar.</span><br>Usa «Restablecer» para centrar la figura. Desplázate por la página fuera del visor.</p>
 </div>
 <aside class="product" aria-labelledby="product-name"><p class="eyebrow">FIGURA DE COLECCIÓN · FABRICACIÓN POR ENCARGO</p><h2 id="product-name">El Arquero</h2><p class="product-lore" id="product-lore"></p><div class="price">$10.000 <span>CLP / unidad</span></div>
 <fieldset class="finishes"><legend>Elige tu acabado</legend><label class="finish white"><input type="radio" name="finish" value="blanco" checked><span class="swatch"></span>Blanco</label><label class="finish black"><input type="radio" name="finish" value="negro"><span class="swatch"></span>Negro</label></fieldset>

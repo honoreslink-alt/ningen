@@ -8,6 +8,16 @@
  let active = -1, frame = 0, saveTimer, resumeRatio = 0;
  let font = Math.max(16,Math.min(28,Number(safeGet('ningen:font')) || (innerWidth <=760 ?18:20)));
  const links = [];
+ let backgroundVisible=safeGet('ningen:background')!=='off';
+ function setBackground(){
+  document.body.classList.toggle('no-background',!backgroundVisible);
+  $('toggle-background').setAttribute('aria-pressed',String(backgroundVisible));
+  $('toggle-background').textContent=backgroundVisible?'Ocultar fondo':'Mostrar fondo';
+  safeSet('ningen:background',backgroundVisible?'on':'off');
+ }
+ $('toggle-background').addEventListener('click',()=>{backgroundVisible=!backgroundVisible;setBackground();});
+ setBackground();
+
  function paragraphs(text) {
   // Reflow without rewriting any words or punctuation. Break only between sentences.
   const sentences = text.match(/[^.!?…]+(?:[.!?…]+[”»"]*|$)/gu) || [text];

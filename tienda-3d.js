@@ -14,6 +14,10 @@ const FIGURES = [
  {id:'oneforpubi', name:'One For Pubi', title:'LA ESPERANZA TAMBIÉN RESISTE', tone:'#b3cb9a', lore:'Una pequeña presencia con un gran lugar en NINGEN. Explora la figura de One For Pubi.'}
 ];
 const viewer = document.querySelector('#figure-viewer');
+// El componente controla el desplazamiento con clic derecho y dos dedos.
+viewer.removeAttribute('disable-pan');
+viewer.setAttribute('disable-tap','');
+viewer.addEventListener('contextmenu', event => event.preventDefault());
 const stage = document.querySelector('#stage');
 const collection = document.querySelector('#characters');
 const finishInputs = [...document.querySelectorAll('[name="finish"]')];
@@ -28,7 +32,7 @@ function updateContact() {
  const text = `Hola, quiero consultar por la figura ${selected.name} de NINGEN, de 12 cm, en color ${finish}. Valor: $10.000 CLP más envío. Mi comuna de destino es: `;
  document.querySelector('#contact-seller').href = `https://wa.me/56932332276?text=${encodeURIComponent(text)}`;
 }
-function resetCamera() { viewer.setAttribute('camera-orbit', '0deg 75deg 110%'); viewer.setAttribute('field-of-view', '32deg'); }
+function resetCamera() { viewer.setAttribute('camera-target','auto auto auto'); viewer.setAttribute('camera-orbit', '0deg 75deg 110%'); viewer.setAttribute('field-of-view', '32deg'); }
 function setAutomaticRotation(enabled) {
  viewer.toggleAttribute('auto-rotate', enabled);
  const button = document.querySelector('#rotate');
@@ -68,7 +72,7 @@ function selectFigure(figure, scroll = false) {
  for (const selector of ['#stage-name', '#product-name']) document.querySelector(selector).textContent = figure.name;
  document.querySelector('#stage-subtitle').textContent = figure.title;
  document.querySelector('#product-lore').textContent = figure.lore;
- viewer.setAttribute('alt', `Figura 3D de ${figure.name}. Arrastra para girar en horizontal y vertical; rueda o dos dedos para acercar.`);
+ viewer.setAttribute('alt', `Figura 3D de ${figure.name}. Arrastra para girar; clic derecho y arrastre para mover; rueda para acercar. En celular, dos dedos para mover y pellizco para acercar.`);
  for (const card of collection.children) card.setAttribute('aria-pressed', String(card.dataset.figure === figure.id));
  document.querySelector('#selection-status').textContent = `${figure.name}, acabado ${finish}, 12 centímetros, diez mil pesos más envío.`;
  setAutomaticRotation(false); resetCamera(); updateContact(); loadFigure();
