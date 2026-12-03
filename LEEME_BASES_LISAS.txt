@@ -1,0 +1,11 @@
+NINGEN — BASES LISAS SIN NOMBRES
+
+Incluye los doce modelos GLB para la tienda, sin las letras añadidas y conservando la franja lateral lisa del paquete anterior. No modifica tus STL originales.
+
+INSTALAR
+1. Descomprime el ZIP.
+2. Sube los doce figura-*.glb, tienda-3d.js y tienda.html a la raíz del repositorio, reemplazando los anteriores.
+3. Confirma los cambios (Commit changes) y espera el despliegue.
+4. Actualiza la página. Las rutas llevan una versión nueva para evitar reutilizar modelos anteriores.
+
+Se conservaron la escultura y la franja lisa. Se retiró del modelo visible la geometría de nombres.
