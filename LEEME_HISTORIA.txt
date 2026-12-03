@@ -1,0 +1,20 @@
+NINGEN — LECTOR OSCURO · LIBRO I
+
+INSTALAR EN TU WEB ACTUAL
+1. Descomprime el ZIP; no subas el ZIP como archivo a la web.
+2. Reemplaza historia.html, historia.css, historia.js e historia-contenido.js en la raíz del repositorio.
+3. Agrega assets/historia/lectura-portada.webp conservando esa ruta.
+   Puedes arrastrar el contenido del ZIP a la raíz del repositorio: GitHub conserva la estructura de carpetas.
+4. Haz Commit changes y espera el despliegue de GitHub Pages.
+5. Actualiza la página. Los archivos CSS y JS llevan una versión nueva para evitar copias anteriores.
+
+No reemplaces index.html ni archivos de Tienda o Descargar. No borres imágenes anteriores: otras páginas podrían utilizarlas.
+
+INCLUYE
+15 capítulos completos del paquete NINGEN_Historia_Corregida.zip, con el mismo contenido. El texto se distribuye en párrafos sin alterar sus palabras ni puntuación; únicamente se normaliza el espacio en blanco al mostrarlo. Las antiguas páginas blancas en imagen ya no se utilizan en este lector.
+
+Diseño negro verdoso, marfil y dorado con portada ambiental. Índice lateral en escritorio. En celular, índice y ajustes se abren como paneles con cierre y selección de capítulo; la navegación principal se agrupa en Menú. Letra de 16 a 28 px, controles táctiles de 44 px o más, navegación anterior/siguiente, enlaces directos #capitulo-1 a #capitulo-15, progreso y botón para continuar en la posición guardada. Los datos de lectura se guardan solo en el navegador y el sitio sigue funcionando si el almacenamiento está bloqueado.
+
+VERIFICACIÓN
+Sintaxis JavaScript; identidad del archivo fuente de contenido; navegación y texto de los 15 capítulos mediante comprobación automatizada del DOM simulado; límites del tamaño de letra; apertura/cierre y elección en el índice móvil; enlaces anterior/siguiente.
+No se pudo realizar una prueba visual en navegador en esta sesión. El paquete está listo para instalar, pero no se ha publicado automáticamente en ningen.cl. Conviene comprobar el acabado en tu navegador y teléfono tras subirlo.
