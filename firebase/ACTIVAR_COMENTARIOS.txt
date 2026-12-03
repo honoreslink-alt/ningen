@@ -1,0 +1,37 @@
+ACTIVAR LAS OPINIONES COMPARTIDAS EN FIREBASE
+
+La web y sus reglas integradas están preparadas. No se ha entrado a tu consola ni se ha publicado esta configuración desde aquí.
+
+PASO 1 — REGLAS
+Abre Firebase Console, selecciona ningen-bf7da y entra a Firestore Database > Reglas.
+Abre firestore.rules (incluido en esta misma carpeta), copia TODO su contenido y reemplaza el texto del editor de reglas. Pulsa Publicar.
+Este archivo contiene las reglas completas que nos enviaste más las reglas de las dos colecciones de opiniones. El bloque repetido del ranking quedó una sola vez. Se conservan sus validaciones y su requisito de Google con correo verificado.
+
+PASO 2 — ACCESO DE VISITANTES
+En Authentication > Sign-in method (Método de acceso), abre Anónimo, habilítalo y guarda.
+Mantén habilitado Google para el juego. Las opiniones usan una sesión anónima interna, por lo que el visitante no necesita una cuenta ni una ventana de inicio de sesión. El ranking sigue exigiendo Google verificado.
+
+PASO 3 — SUBIR LA WEB
+Sube los archivos de este ZIP a tu repositorio, conserva las carpetas y guarda con Commit changes. La configuración web ya apunta a ningen-bf7da.
+No necesitas crear colecciones a mano: la primera opinión válida crea los documentos.
+
+PASO 4 — COMPROBAR
+En tu página publicada, usa Dejar opinión para compartir una opinión real y después abre Ver historial desde otro navegador o teléfono. Deben aparecer los mismos últimos 15 comentarios. No se han publicado comentarios ficticios durante nuestras pruebas.
+
+CÓMO FUNCIONA
+- opiniones_web: nombre, apellido, tipo positivo/negativo, texto, identificador de la sesión y fecha del servidor.
+- opiniones_web_limites: registro privado de la última publicación de cada sesión para permitir una por minuto.
+- La consulta pide 15, ordenados por fecha descendente. Las opiniones más antiguas siguen en la base, pero la página no las descarga.
+- Los comentarios se muestran como texto, sin interpretar HTML.
+- Se solicita aceptar que nombre, apellido y comentario serán públicos.
+- Los visitantes no pueden editar ni borrar comentarios. El propietario puede moderar desde Firestore Console.
+- El navegador guarda solo la sesión de acceso, no un historial local de comentarios. El límite por sesión no evita la creación de nuevas sesiones.
+
+PRUEBAS
+Siete pruebas del cliente con servidor simulado y revisión de interfaz en escritorio y celular. Las reglas completas fueron integradas con el texto que enviaste, pero no se han compilado ni desplegado en tu Firebase real. La confirmación final depende de Publicar y de la prueba real del paso 4.
+
+Documentación oficial:
+https://firebase.google.com/docs/auth/web/anonymous-auth
+https://firebase.google.com/docs/firestore/security/rules-query
+https://firebase.google.com/docs/firestore/security/rules-conditions
+https://firebase.google.com/docs/firestore/reference/rest/v1/Write

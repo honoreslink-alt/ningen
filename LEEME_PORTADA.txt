@@ -1,24 +1,35 @@
-NINGEN — CORRECCIÓN PORTADA V7
+NINGEN — PORTADA V8 · ROLES Y COMUNIDAD
 
-Sube el contenido descomprimido de este ZIP a la raíz de tu sitio, junto a index.html. Acepta reemplazar index.html, portada.css y portada.js. Conserva las carpetas assets al subirlas. Guarda con Commit changes. No borres los demás archivos de tu página.
+CAMBIOS VISUALES
+- Ogro de la portada con cabeza más pequeña, cuerpo más alto y proporciones próximas al splash art.
+- Rol de una palabra integrado al pie de las 12 tarjetas del carrusel, conservando personajes, imágenes, enlaces y flechas.
+- Bajo la escena de agua: ¡Piensa! ¡Muévete! ¡Destruye!, con una breve explicación de cada paso.
+- El bloque «Vive el universo… / Windows / Descargar próximamente» se reemplazó por «NINGEN crece contigo» con Dejar opinión y Ver historial.
+- Formulario positivo/negativo, nombre, apellido, comentario y aviso de publicación pública.
+- Historial preparado para consultar SOLO las últimas 15 opiniones, de más reciente a más antigua, compartidas entre visitantes por Firebase.
+- Se mantiene la adaptación para celular y el encaje de la portada bajo el menú.
+- Video nuevo pendiente del material que entregarás mañana; el botón actual conserva la animación Q del Arquero.
 
-CAMBIOS
-- En escritorio, portada ajustada al alto disponible bajo el menú real. Se mide el menú con ResizeObserver y se adapta al cambio de tamaño/zoom.
-- Imagen completa, sin recortar las figuras inferiores. Se alinea al borde superior; según la proporción de la ventana puede quedar espacio oscuro en un lado o abajo para conservarla entera.
-- Ogro de la portada corregido usando el splash art oficial como referencia de rostro, pelo, colmillos y proporciones.
-- Imagen inferior reemplazada por Ogro de espaldas usando Gravitum Máxima y atrayendo al Templario con viento sobre el mapa de agua y hielo.
-- Carrusel de personajes conservado exactamente respecto de V6.
-- Adaptación de celular conservada: texto y botones arriba, imagen completa abajo.
+SUBIR A LA PÁGINA
+Descomprime el ZIP y sube su contenido donde está index.html. Reemplaza los archivos coincidentes y conserva las carpetas assets. Haz Commit changes. Conserva ningen.css, ningen.js, los personajes, el logo y las demás páginas existentes.
+
+IMPORTANTE: SUBIR LA WEB NO ACTIVA EL HISTORIAL EN FIREBASE
+Para guardar y compartir comentarios hay que publicar firebase/firestore.rules y habilitar Anónimo en Authentication. El archivo de reglas completo ya integra las reglas que nos enviaste, con el bloque duplicado del ranking unificado. Lee firebase/ACTIVAR_COMENTARIOS.txt. No se ha accedido ni modificado tu consola.
 
 PRUEBAS
-- JavaScript válido.
-- Portada en navegador: borde inferior coincide con el borde inferior del viewport (936 px en una prueba y 768 px en otra).
-- Imagen en modo contain: no se recorta el arte.
-- Ancho de celular: 375 px útiles y contenido de 375 px, sin desbordamiento horizontal.
-- 12 personajes del carrusel presentes.
-- Nueva escena inferior cargada y revisada visualmente.
+Revisión visual del carrusel con los 12 roles, cambio entre positivo/negativo, campos obligatorios y diseño del formulario en escritorio y celular sin desbordamiento horizontal.
+Siete pruebas automáticas del cliente: límite 15 y orden de fecha, validación antes de enviar, escritura conjunta con fecha del servidor, manejo de rechazo, reintento sin duplicar ID, proveedor desactivado y error de conexión sin inventar datos. No se han probado publicaciones reales ni desplegado las reglas.
 
-DEPENDENCIAS
-Este es un parche para la página anterior. Conserva ningen.css, ningen.js, el logo y todas las imágenes de personajes que ya tienes. No cambia la historia, tienda, páginas de personajes ni descarga.
-
-Todavía no se ha publicado en ningen.cl: este paquete es para subir a tu repositorio.
+ROLES
+Arquero: Distancia
+Monje: Duelista
+La Tejedora: Protectora
+La Verdad: Control
+Umbral: Táctico
+Ogro: Tanque
+Patriarca: Apoyo
+Profesor: Estratega
+Templario: Vanguardia
+Faker: Ilusionista
+Lican Ray: Asesino
+One For Pubi: Sanador

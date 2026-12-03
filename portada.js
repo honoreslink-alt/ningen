@@ -8,6 +8,16 @@
  ajustarCabecera();
  if(cabecera&&typeof ResizeObserver!=='undefined')new ResizeObserver(ajustarCabecera).observe(cabecera);
  window.addEventListener('resize',ajustarCabecera,{passive:true});
+ // Rol integrado a cada tarjeta del carrusel existente.
+ const roles={"arquero": "Distancia", "monje": "Duelista", "la-tejedora": "Protectora", "la-verdad": "Control", "umbral": "Táctico", "ogro": "Tanque", "patriarca": "Apoyo", "profesor": "Estratega", "templario": "Vanguardia", "faker": "Ilusionista", "lican-ray": "Asesino", "one-for-pubi": "Sanador"};
+ document.querySelectorAll('#cards .character').forEach(tarjeta=>{
+  const nombre=tarjeta.querySelector('span');
+  if(!nombre||nombre.querySelector('.personaje-rol'))return;
+  const id=(tarjeta.querySelector('img')?.getAttribute('src')||'').split('v4-')[1]?.replace('.webp','');
+  const rol=roles[id];if(!rol)return;
+  const etiqueta=document.createElement('small');etiqueta.className='personaje-rol';etiqueta.textContent=rol;
+  tarjeta.setAttribute('aria-label',`${nombre.textContent.trim()} · ${rol}`);nombre.append(etiqueta);
+ });
  const abrir=document.getElementById('ver-jugada');
  const modal=document.getElementById('jugada-modal');
  const cerrar=document.getElementById('cerrar-jugada');

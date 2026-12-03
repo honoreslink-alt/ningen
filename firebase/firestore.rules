@@ -1,0 +1,94 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function google() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function cuentaPropia(uid) {
+      return google() && request.auth.uid == uid;
+    }
+
+    function etapa(n) {
+      return n is int && n >= 0 && n <= 10;
+    }
+
+    function valido(d) {
+      return d.keys().hasAll([
+          'nick', 'avatar', 'rookie', 'advance',
+          'god', 'total', 'creado', 'actualizado'
+        ])
+        && d.keys().hasOnly([
+          'nick', 'avatar', 'rookie', 'advance',
+          'god', 'total', 'creado', 'actualizado'
+        ])
+        && d.nick is string
+        && d.nick.size() >= 2 && d.nick.size() <= 20
+        && d.avatar is int && d.avatar >= 0 && d.avatar <= 5
+        && etapa(d.rookie) && etapa(d.advance) && etapa(d.god)
+        && d.total is int
+        && d.total == d.rookie + d.advance + d.god
+        && d.creado is timestamp
+        && d.actualizado == request.time;
+    }
+
+    match /ranking/{uid} {
+      allow get: if google();
+
+      allow list: if google()
+        && request.query.limit != null
+        && request.query.limit <= 100;
+
+      allow create: if cuentaPropia(uid)
+        && valido(request.resource.data)
+        && request.resource.data.creado == request.time;
+
+      allow update: if cuentaPropia(uid)
+        && valido(request.resource.data)
+        && request.resource.data.creado == resource.data.creado
+        && request.resource.data.rookie >= resource.data.rookie
+        && request.resource.data.advance >= resource.data.advance
+        && request.resource.data.god >= resource.data.god;
+
+      allow delete: if false;
+    }
+
+    match /opiniones_web/{opinionId} {
+     function usuario() { return request.auth != null; }
+     function contenidoValido() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['autor','nombre','apellido','tipo','texto','createdAt'])
+       && d.keys().hasOnly(['autor','nombre','apellido','tipo','texto','createdAt'])
+       && d.autor == request.auth.uid
+       && d.nombre is string && d.nombre.size() >= 1 && d.nombre.size() <= 60
+       && d.apellido is string && d.apellido.size() >= 1 && d.apellido.size() <= 60
+       && d.tipo in ['positivo','negativo']
+       && d.texto is string && d.texto.size() >= 10 && d.texto.size() <= 1500
+       && d.createdAt == request.time;
+     }
+     allow list: if request.query.limit != null && request.query.limit <= 15;
+     // Solo el autor puede consultar un documento individual para confirmar un reintento.
+     allow get: if usuario() && resource.data.autor == request.auth.uid;
+     allow create: if usuario() && contenidoValido()
+      && getAfter(/databases/$(database)/documents/opiniones_web_limites/$(request.auth.uid)).data.lastId == opinionId
+      && getAfter(/databases/$(database)/documents/opiniones_web_limites/$(request.auth.uid)).data.lastAt == request.time;
+     allow update, delete: if false;
+    }
+    match /opiniones_web_limites/{uid} {
+     allow read, delete: if false;
+     allow create, update: if request.auth != null && request.auth.uid == uid
+      && request.resource.data.keys().hasAll(['lastId','lastAt'])
+      && request.resource.data.keys().hasOnly(['lastId','lastAt'])
+      && request.resource.data.lastId is string
+      && request.resource.data.lastId.size() >= 1 && request.resource.data.lastId.size() <= 80
+      && request.resource.data.lastAt == request.time
+      && (!exists(/databases/$(database)/documents/opiniones_web_limites/$(uid))
+          || get(/databases/$(database)/documents/opiniones_web_limites/$(uid)).data.lastAt <= request.time - duration.value(60, 's'))
+      && getAfter(/databases/$(database)/documents/opiniones_web/$(request.resource.data.lastId)).data.autor == uid
+      && getAfter(/databases/$(database)/documents/opiniones_web/$(request.resource.data.lastId)).data.createdAt == request.time;
+    }
+  }
+}
