@@ -51,3 +51,25 @@
 }
 @media(max-width:380px){.portada-contenido{padding:28px 16px 4px}.portada-boton{width:100%;max-width:300px}.inicio-v6 header nav{font-size:15px;gap:12px}.portada-descripcion{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.portada-boton{transition:none}html{scroll-behavior:auto}}
+
+/* V7: la portada ocupa exactamente el espacio disponible bajo el menú. */
+@media(min-width:761px){
+ .portada{height:calc(100vh - var(--alto-menu,86px));height:calc(100svh - var(--alto-menu,86px));min-height:0;max-height:none}
+ .portada-fondo{object-fit:contain;object-position:right top}
+ .portada-contenido{padding-top:clamp(24px,5.5svh,70px)}
+ .portada-contenido h1{font-size:clamp(32px,min(3.85vw,6.8svh),64px)}
+ .portada-descripcion{font-size:clamp(19px,min(1.7vw,3svh),28px);margin-bottom:clamp(18px,3svh,35px)}
+ .portada-detalle{margin-top:clamp(12px,2svh,24px)}
+ .portada-video{bottom:6%}
+}
+@media(min-width:761px) and (max-height:650px){
+ .portada-contenido{padding-top:20px;width:48%}
+ .portada-contenido h1{font-size:clamp(28px,5.8svh,38px)}
+ .portada-adorno{height:22px;margin:8px 0}
+ .portada-descripcion{font-size:18px;margin-bottom:16px}
+ .portada-boton{min-height:44px;font-size:14px;padding:10px 14px}
+ .portada-detalle{font-size:14px;margin-top:12px}
+ .portada-video{font-size:18px}
+}
+.inicio-v6 .launch figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.inicio-v6 .launch figcaption{font-size:14px;line-height:1.5;letter-spacing:.04em;color:#d9c38a;padding-top:12px;text-align:center}

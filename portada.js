@@ -1,5 +1,13 @@
 (() => {
  'use strict';
+ // Mide el menú real para encajar la portada bajo él, incluso al cambiar el zoom.
+ const cabecera=document.querySelector('body > header');
+ const ajustarCabecera=()=>{
+  if(cabecera)document.documentElement.style.setProperty('--alto-menu',`${Math.ceil(cabecera.getBoundingClientRect().height)}px`);
+ };
+ ajustarCabecera();
+ if(cabecera&&typeof ResizeObserver!=='undefined')new ResizeObserver(ajustarCabecera).observe(cabecera);
+ window.addEventListener('resize',ajustarCabecera,{passive:true});
  const abrir=document.getElementById('ver-jugada');
  const modal=document.getElementById('jugada-modal');
  const cerrar=document.getElementById('cerrar-jugada');

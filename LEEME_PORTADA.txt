@@ -1,27 +1,24 @@
-NINGEN — PORTADA BOSQUE V6
+NINGEN — CORRECCIÓN PORTADA V7
 
-INSTALACIÓN EN TU PÁGINA ACTUAL
-1. Descomprime este ZIP.
-2. En el repositorio de tu página, donde están index.html, historia.html y tienda.html, sube el CONTENIDO del ZIP. No subas el ZIP comprimido ni una carpeta contenedora.
-3. Reemplaza index.html. Añade portada.css, portada.js y los archivos dentro de assets conservando sus carpetas.
-4. Guarda con Commit changes y espera el despliegue de GitHub Pages. Después actualiza la página.
+Sube el contenido descomprimido de este ZIP a la raíz de tu sitio, junto a index.html. Acepta reemplazar index.html, portada.css y portada.js. Conserva las carpetas assets al subirlas. Guarda con Commit changes. No borres los demás archivos de tu página.
 
-Este paquete actualiza la portada que venías usando en NINGEN-actualizacion-v5. Conserva exactamente su bloque del carrusel, usa ningen.css y ningen.js existentes y no reemplaza las páginas de historia, tienda, descarga ni personajes. No borres esos archivos ni los recursos que ya tienes.
+CAMBIOS
+- En escritorio, portada ajustada al alto disponible bajo el menú real. Se mide el menú con ResizeObserver y se adapta al cambio de tamaño/zoom.
+- Imagen completa, sin recortar las figuras inferiores. Se alinea al borde superior; según la proporción de la ventana puede quedar espacio oscuro en un lado o abajo para conservarla entera.
+- Ogro de la portada corregido usando el splash art oficial como referencia de rostro, pelo, colmillos y proporciones.
+- Imagen inferior reemplazada por Ogro de espaldas usando Gravitum Máxima y atrayendo al Templario con viento sobre el mapa de agua y hielo.
+- Carrusel de personajes conservado exactamente respecto de V6.
+- Adaptación de celular conservada: texto y botones arriba, imagen completa abajo.
 
-INCLUYE
-- index.html: portada con títulos, navegación y botones HTML reales.
-- portada.css: diseño de escritorio y celular.
-- portada.js: apertura y cierre del video, controles y accesibilidad.
-- assets/ningen/portada-bosque-v6.webp: fondo aprobado, sin textos incrustados, con Ogro oficial y equipos separados.
-- assets/video/arquero-q.mp4: animación Q real del Arquero, convertida a MP4 para navegador.
+PRUEBAS
+- JavaScript válido.
+- Portada en navegador: borde inferior coincide con el borde inferior del viewport (936 px en una prueba y 768 px en otra).
+- Imagen en modo contain: no se recorta el arte.
+- Ancho de celular: 375 px útiles y contenido de 375 px, sin desbordamiento horizontal.
+- 12 personajes del carrusel presentes.
+- Nueva escena inferior cargada y revisada visualmente.
 
-Los botones Descargar enlazan a descargar.html. Conocer el juego baja al carrusel. Ver una jugada abre la animación de la habilidad del Arquero; no es una partida jugable ni una grabación de una partida completa.
+DEPENDENCIAS
+Este es un parche para la página anterior. Conserva ningen.css, ningen.js, el logo y todas las imágenes de personajes que ya tienes. No cambia la historia, tienda, páginas de personajes ni descarga.
 
-VERIFICACIÓN
-- Portada abierta en navegador de escritorio.
-- Carrusel con 12 personajes y desplazamiento de las flechas.
-- Video cargado correctamente (2,3 segundos), apertura y cierre del diálogo.
-- Revisión en marco de celular de 390 px; sin desbordamiento horizontal (área útil 375 px con barra de desplazamiento).
-- Bloque HTML del carrusel idéntico al anterior.
-
-Este archivo entrega el código; no se ha publicado en ningen.cl.
+Todavía no se ha publicado en ningen.cl: este paquete es para subir a tu repositorio.
