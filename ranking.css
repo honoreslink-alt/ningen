@@ -6,3 +6,54 @@
 @media(max-width:600px){.ranking-ensemble{width:100%;object-position:center 12%;opacity:.7;mask-image:linear-gradient(to bottom,#000 25%,transparent 90%);-webkit-mask-image:linear-gradient(to bottom,#000 25%,transparent 90%)}.connection-row{font-size:.875rem}}
 /* Solo la zona de paisaje del fondo queda expuesta; evita duplicar personajes al fundir el original. */
 .ranking-hero{background-size:cover,200% auto;background-position:left center}
+
+/* Consultas a pantalla completa: ambos controles funcionan sin selección previa. */
+.ranking-page{background:linear-gradient(#071b17d9,#071b17ed),url('assets/ranking/personajes-originales.webp') center/cover fixed}
+.ranking-content{max-width:none;width:100%;padding:0 clamp(12px,2.5vw,48px) 28px}
+.ranking-header{padding-inline:clamp(16px,2.5vw,48px)}
+.factions-heading{margin:8px 0 20px;min-height:74px}
+.scope-switch button{min-width:116px;min-height:48px;font-size:1rem}
+.factions-layout{display:flex;flex-direction:column;gap:20px}
+.faction-matrix{width:100%;min-height:calc(100svh - 270px);display:flex;flex-direction:column}
+.faction-matrix .table-scroll{flex:1}
+.matchups{min-width:790px;table-layout:fixed;height:100%}
+.matchups th,.matchups td{padding:12px 10px}
+.matchups th:first-child{width:20%;min-width:160px;padding-left:24px}
+.matchups thead th{height:105px}
+.matchups tbody tr{height:clamp(65px,8vh,104px)}
+.matchups img{width:60px;height:64px;object-fit:contain;clip-path:none;margin:0;border-radius:5px}
+.matchups th small{font-size:1rem;margin-top:4px;color:var(--text)}
+.matchups td{font-size:clamp(1.25rem,1.65vw,1.9rem)}
+.matchups .faction-label{gap:14px;font-size:1.05rem}
+.matchups .faction-label img{width:52px;height:55px}
+.matchups tbody th{background:#0a201cdd}
+.matchups tbody tr:hover td{background:#61d7c115}
+.matchups td.has-wins{color:#8ff2d8;background:#61d7c120;font-weight:600}
+.faction-matrix .section-top h3{font-size:clamp(1.5rem,2vw,2.2rem)}
+.faction-matrix .section-top p{font-size:1rem}
+#matrix-total{font-size:1.15rem}
+.player-detail{width:100%;padding:26px;order:-1;position:relative}
+#choose-player{float:right;margin:0 0 12px 16px}
+.detail-player .badge{width:80px;height:85px;clip-path:none;margin:0;object-fit:contain}
+.detail-player strong{font:1.9rem var(--serif)}
+.detail-stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+.detail-stats dd{font-size:1.8rem}
+.badge{clip-path:none;object-fit:contain;margin-bottom:0}
+.leaderboard{min-height:360px;margin-bottom:20px}
+.ranking-hero{height:230px}
+.ranking-hero h1{font-size:clamp(2.6rem,4vw,4rem)}
+.ranking-hero .hero-note{display:none}
+
+body[data-scope=global] .data-note{max-width:none}
+@media(max-width:600px){
+ .ranking-hero{height:195px}
+ .factions-heading{gap:14px;margin-bottom:16px}
+ .scope-switch{width:100%}.scope-switch button{min-width:0}
+ .faction-matrix{min-height:calc(100svh - 350px)}
+ .matchups th:first-child{position:sticky;left:0;z-index:1;width:160px;padding-left:12px}
+ .matchups{min-width:760px}.matchups tbody tr{height:70px}
+ .matchups img{width:52px;height:55px}.matchups .faction-label img{width:42px;height:45px}
+ .player-detail{padding:18px}.detail-stats{grid-template-columns:repeat(2,1fr)}
+ #choose-player{float:none;margin:0 0 18px}.detail-player strong{font-size:1.5rem}
+ #search-form{min-width:0;width:100%}.section-top{min-width:0}
+}

@@ -6,7 +6,7 @@ const title=f=>f.charAt(0).toUpperCase()+f.slice(1);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const badge=f=>{const n=node('img');n.src=`assets/ranking/facciones/${f}.png`;n.alt=`Facción ${title(f)}`;n.className='badge';n.width=45;n.height=48;return n;};
 let sdk,db,unsubscribe=()=>{},unsubscribePlayer=()=>{},unsubscribeGlobal=()=>{};
-let selected=null,rows=[],globalData=matrix(),globalDate=null,scope='global',page=0,cursors=[null],last=null,search='',searchGeneration=0;
+let selected=null,rows=[],globalData=matrix(),globalDate=null,scope='player',page=0,cursors=[null],last=null,search='',searchGeneration=0;
 let lastUpdate=0;
 function timestamp(t){return t?.toMillis?.()||Date.parse(t)||0;}
 function updated(t){lastUpdate=Math.max(lastUpdate,timestamp(t));$('updated').textContent='Última actualización: '+(lastUpdate?new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeStyle:'medium',timeZone:'America/Santiago'}).format(lastUpdate)+' · Chile':'sin resultados registrados');}
@@ -27,7 +27,15 @@ function renderRows(){
 }
 function renderMatrix(){
  const personal=scope==='player'&&selected;const m=personal?selected.matrix||matrix():globalData;
- $('scope-global').setAttribute('aria-pressed',String(!personal));$('scope-player').setAttribute('aria-pressed',String(Boolean(personal)));$('scope-player').disabled=!selected;
+ $('scope-global').setAttribute('aria-pressed',String(scope==='global'));
+ $('scope-player').setAttribute('aria-pressed',String(scope==='player'));
+ $('scope-player').disabled=false;
+ document.body.dataset.scope=scope;
+ $('clasificacion').hidden=scope!=='player';
+ document.querySelector('.player-detail').hidden=scope!=='player'||!selected;
+ document.querySelector('.faction-matrix').hidden=scope==='player'&&!selected;
+ document.querySelector('.ranking-hero').hidden=scope==='global';
+ document.querySelector('.factions-heading h2').textContent=scope==='global'?'Quién le gana a quién':'Jugadores y trayectorias';
  $('matrix-title').textContent=personal?`Victorias de ${selected.nick}`:'Victorias entre facciones';
  $('matrix-description').textContent=personal?`${selected.tag} · A la izquierda, la facción con la que ganó; arriba, la facción a la que venció.`:'A la izquierda, la facción ganadora; arriba, la facción rival a la que venció.';
  const total=matrixTotal(m);$('matrix-total').textContent=fmt.format(total)+' victorias';
@@ -43,14 +51,14 @@ function renderDetail(){
  const box=$('player-detail');if(!selected)return;box.replaceChildren();const p=selected;
  $('detail-title').textContent='Trayectoria del jugador';const info=node('div',undefined,'detail-player'),text=node('div');text.append(node('strong',p.nick),node('p',p.tag),node('p',title(p.faction)));info.append(badge(p.faction),text);
  box.append(info,node('p',rankName(p)+' · '+fmt.format(p.puntos)+' puntos del rango','detail-rank'));
- const dl=node('dl',undefined,'detail-stats');for(const [label,value]of [['Victorias',fmt.format(p.victorias)],['Derrotas',fmt.format(p.derrotas)],['Win rate',winRate(p)],['Partidas',fmt.format(p.victorias+p.derrotas)]]){const div=node('div');div.append(node('dt',label),node('dd',value));dl.append(div);}box.append(dl,node('p','La tabla de la izquierda desglosa sus victorias con cada facción. Cambiar de facción conserva el historial anterior.','detail-hint'));
+ const dl=node('dl',undefined,'detail-stats');for(const [label,value]of [['Victorias',fmt.format(p.victorias)],['Derrotas',fmt.format(p.derrotas)],['Win rate',winRate(p)],['Partidas',fmt.format(p.victorias+p.derrotas)]]){const div=node('div');div.append(node('dt',label),node('dd',value));dl.append(div);}box.append(dl,node('p','La tabla de abajo desglosa sus victorias con cada facción. Cambiar de facción conserva el historial anterior.','detail-hint'));
  if(!p.hasPlayed)box.append(node('p','Aún sin posición: no ha completado un combate PvP confirmado.','detail-hint'));
 }
 function select(p){
- selected=p;scope='player';renderRows();renderDetail();renderMatrix();unsubscribePlayer();document.querySelector('.factions-heading').scrollIntoView({block:'start',behavior:'auto'});
+ selected=p;scope='player';renderRows();renderDetail();renderMatrix();unsubscribePlayer();document.querySelector('.player-detail').scrollIntoView({block:'start',behavior:'auto'});
  if(!db)return;
  unsubscribePlayer=sdk.onSnapshot(sdk.doc(db,'pvp_players',p.uid),{includeMetadataChanges:true},snap=>{
-  if(!snap.exists()){selected=null;scope='global';$('scope-player').disabled=true;$('detail-title').textContent='Jugador no disponible';$('player-detail').replaceChildren(node('p','Este perfil ya no está disponible.'));renderMatrix();renderRows();return;}
+  if(!snap.exists()){selected=null;scope='player';$('detail-title').textContent='Jugador no disponible';$('player-detail').replaceChildren(node('p','Este perfil ya no está disponible.'));renderMatrix();renderRows();return;}
   const fresh=sanitizePlayer(snap.id,snap.data());if(!fresh)return;selected=fresh;updated(fresh.updatedAt);renderDetail();renderMatrix();renderRows();
  },e=>{console.error(e.code);$('player-detail').append(node('p','No se pudo actualizar este perfil.','detail-hint'));});
 }
@@ -83,7 +91,13 @@ let debounce;
 function searchNow(){clearTimeout(debounce);search=$('search').value.trim();page=0;cursors=[null];if(db)queryPlayers();}
 $('search-form').onsubmit=e=>{e.preventDefault();searchNow();};$('search').oninput=()=>{clearTimeout(debounce);debounce=setTimeout(searchNow,400);};
 $('next-page').onclick=()=>{if(!last)return;cursors[page+1]=last;page++;queryPlayers();};$('prev-page').onclick=()=>{if(page===0)return;page--;queryPlayers();};
-$('scope-global').onclick=()=>{scope='global';renderMatrix();};$('scope-player').onclick=()=>{if(selected){scope='player';renderMatrix();}};
+$('scope-global').onclick=()=>{scope='global';renderMatrix();};$('scope-player').onclick=()=>{scope='player';renderMatrix();};
+$('choose-player').onclick=()=>{unsubscribePlayer();selected=null;renderRows();renderMatrix();$('search').focus();};
+for(const id of ['scope-global','scope-player']) $(id).addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+ e.preventDefault();const target=e.key==='Home'?'scope-global':e.key==='End'?'scope-player':id==='scope-global'?'scope-player':'scope-global';$(target).click();$(target).focus();
+ }
+});
 window.addEventListener('offline',()=>connection(false,'Sin conexión · la última actualización queda visible.'));
 window.addEventListener('pagehide',()=>{unsubscribe();unsubscribePlayer();unsubscribeGlobal();});
 const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Actualizar ranking';
