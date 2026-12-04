@@ -76,7 +76,7 @@ async function queryPlayers(){
  if(cursors[page])clauses.push(sdk.startAfter(cursors[page]));clauses.push(sdk.limit(pageSize));
  unsubscribe=sdk.onSnapshot(sdk.query(collection,...clauses),{includeMetadataChanges:true},snap=>{
   if(generation!==searchGeneration)return;last=snap.docs.at(-1)||null;rows=snap.docs.map(d=>sanitizePlayer(d.id,d.data())).filter(Boolean);rows.forEach(p=>updated(p.updatedAt));renderRows();
-  connection(!snap.metadata.fromCache&&navigator.onLine,snap.metadata.fromCache?'Sincronizando · datos guardados en este navegador.':'Conectado · cambios en tiempo real');
+  connection(!snap.metadata.fromCache&&navigator.onLine,snap.metadata.fromCache?'Sincronizando · datos guardados en este navegador.':'Datos consultados · actualización manual');
  },failure);
 }
 let debounce;
@@ -86,10 +86,28 @@ $('next-page').onclick=()=>{if(!last)return;cursors[page+1]=last;page++;queryPla
 $('scope-global').onclick=()=>{scope='global';renderMatrix();};$('scope-player').onclick=()=>{if(selected){scope='player';renderMatrix();}};
 window.addEventListener('offline',()=>connection(false,'Sin conexión · la última actualización queda visible.'));
 window.addEventListener('pagehide',()=>{unsubscribe();unsubscribePlayer();unsubscribeGlobal();});
+const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Actualizar ranking';
+refresh.style.fontSize='.875rem';document.querySelector('.connection-row').append(refresh);
+let nextRefresh=0;
+refresh.onclick=async()=>{
+ if(!db||Date.now()<nextRefresh)return;
+ nextRefresh=Date.now()+60000;refresh.disabled=true;refresh.textContent='Espera 60 segundos';
+ await queryPlayers();
+ try{const global=await sdk.getDoc(sdk.doc(db,'pvp_public','global'));if(global.exists()){globalData=global.data().matrix||matrix();updated(global.data().updatedAt);renderMatrix();}}catch(e){failure(e);}
+ if(selected)select(selected);
+ setTimeout(()=>{refresh.disabled=false;refresh.textContent='Actualizar ranking';},60000);
+};
 renderMatrix();
 async function start(){
  try{
-  const app=await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js');sdk=await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js');
+  const app=await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js');const native=await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js');
+  // Spark: consulta puntual. No deja listeners ni sondeos abiertos.
+  sdk={...native,onSnapshot(ref,options,callback,onError){
+   let active=true;
+   const request=ref.type==='document'?native.getDoc(ref):native.getDocs(ref);
+   request.then(snap=>{if(active)callback(snap);}).catch(e=>{if(active&&onError)onError(e);});
+   return()=>{active=false;};
+  }};
   db=sdk.getFirestore(app.initializeApp(firebaseConfig,'ningen-ranking'));queryPlayers();
   unsubscribeGlobal=sdk.onSnapshot(sdk.doc(db,'pvp_public','global'),{includeMetadataChanges:true},snap=>{if(snap.exists()){globalData=snap.data().matrix||matrix();globalDate=snap.data().updatedAt;updated(globalDate);}renderMatrix();},e=>{$('matrix-status').textContent='No se pudo actualizar la matriz de facciones.';console.error(e.code);});
  }catch(e){failure(e);}
