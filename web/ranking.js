@@ -1,5 +1,5 @@
 import {firebaseConfig} from './ranking-config.mjs';
-import {player,rankName,numberTag,parseNumber,winRate} from './ranking-domain.mjs?v=20261208d';
+import {player,rankName,numberTag,parseNumber,winRate} from './ranking-domain.mjs?v=20261208e';
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('es-CL'),SIZE=20;
 let searchText="",selected=null;
 let sdk,db,page=0,cursors=[null],last=null,busy=false,more=false;
@@ -27,7 +27,7 @@ async function load(){
   if(searchText){
    const number=parseNumber(searchText);
    if(number!==null){
-    const identity=await sdk.getDocFromServer(sdk.doc(db,'public_numbers',String(number).padStart(7,'0')));
+    const identity=await sdk.getDocFromServer(sdk.doc(db,'sequential_numbers',String(number).padStart(7,'0')));
     const profile=identity.exists()?await sdk.getDocFromServer(sdk.doc(db,'competitive_players',identity.data().uid)):null;
     docs=profile?.exists()?[profile]:[];
    }else{
