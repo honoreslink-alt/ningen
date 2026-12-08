@@ -8,3 +8,6 @@ export function player(uid,d){
  return {uid,...d};
 }
 export const rankName=p=>`${LIGAS[p.liga]} ${DIVISIONES[p.division]}`;
+export const numberTag=n=>Number.isInteger(n)&&n>=0&&n<=9999999?'#'+String(n).padStart(7,'0').replace(/^(\d)(\d{3})(\d{3})$/,'$1.$2.$3'):'Número pendiente';
+export function parseNumber(s){const t=s.trim();return /^#?(?:\d{1,7}|\d\.\d{3}\.\d{3})$/.test(t)?Number(t.replace(/[.#]/g,'')):null;}
+export const winRate=p=>p.victorias+p.derrotas?new Intl.NumberFormat('es-CL',{maximumFractionDigits:1}).format(p.victorias/(p.victorias+p.derrotas)*100)+' %':'—';
