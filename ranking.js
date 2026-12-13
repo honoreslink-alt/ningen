@@ -1,5 +1,5 @@
 import {firebaseConfig} from './ranking-config.mjs';
-import {player,rankName,numberTag,parseNumber,winRate} from './ranking-domain.mjs?v=20261208e';
+import {player,rankName,numberTag,parseNumber,winRate} from './ranking-domain.mjs?v=20261213r20';
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('es-CL'),SIZE=20;
 let searchText="",selected=null;
 let sdk,db,page=0,cursors=[null],last=null,busy=false,more=false;
