@@ -1,43 +1,506 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080c0d"><meta name="description" content="Explora las figuras de NINGEN en 3D. Gíralas, descubre cada detalle y elige tu acabado blanco o negro. Figuras de 12 cm por $10.000 CLP.">
-<title>Figuras de colección | NINGEN</title>
-<link rel="stylesheet" href="tienda-3d.css">
-<script type="module" src="model-viewer.min.js"></script>
-<script defer src="tienda-3d.js?v=gestos4"></script>
-<style>.touch-help{display:none}@media(pointer:coarse){.mouse-help{display:none}.touch-help{display:inline}}model-viewer{min-height:320px}model-viewer:active{cursor:grabbing}@media(max-width:760px){model-viewer{height:55svh;min-height:320px;max-height:580px}.gesture-hint{font-size:14px;line-height:1.6}.viewer-controls button{min-height:44px;min-width:44px}}</style><link rel="stylesheet" href="navegacion-ranking.css?v=1"><script defer src="navegacion-ranking.js?v=1"></script></head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda | NINGEN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #ead4a4;
+    font-family: 'Cinzel', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NAVEGACIÓN */
+
+header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 6%;
+    background: rgba(5,5,5,.92);
+    border-bottom: 1px solid #9d753640;
+}
+
+header img {
+    width: 95px;
+    display: block;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: #c9bfaa;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .35s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffda8a;
+    text-shadow: 0 0 15px #d99a42;
+}
+
+nav a.active {
+    border-bottom: 1px solid #d9ae60;
+    padding-bottom: 6px;
+}
+
+/* ATMÓSFERA */
+
+.escena {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100svh - 100px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 65px 15px;
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            #65401440,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at center,
+            #21180d,
+            #080706 58%,
+            #020202 100%
+        );
+}
+
+.aura {
+    position: absolute;
+    width: min(850px, 100vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #ffc45a20,
+        #b47a1910 42%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    animation: respirar 5s ease-in-out infinite;
+    z-index: -2;
+}
+
+@keyframes respirar {
+    0%, 100% {
+        transform: scale(.9);
+        opacity: .55;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* CÍRCULOS ANCESTRALES */
+
+.circulo {
+    position: absolute;
+    width: min(630px, 87vw);
+    aspect-ratio: 1;
+    border: 1px solid #d7a54e26;
+    border-radius: 50%;
+    box-shadow:
+        0 0 50px #d49b3510,
+        inset 0 0 45px #d49b3510;
+    z-index: -1;
+    animation: rotar 100s linear infinite;
+}
+
+.circulo::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    border: 1px dashed #d8b57228;
+}
+
+.circulo::after {
+    content: "◆";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #cfa65b;
+    font-size: 18px;
+    text-shadow: 0 0 18px #ffb73b;
+}
+
+.circulo.secundario {
+    width: min(720px, 96vw);
+    border-color: #b9944b16;
+    animation: rotar 130s linear infinite reverse;
+}
+
+@keyframes rotar {
+    to { transform: rotate(360deg); }
+}
+
+/* PARTÍCULAS */
+
+#particulas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* CONTENIDO CENTRAL */
+
+.contenido {
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    animation: aparecer 1.6s ease-out both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    width: clamp(145px, 15vw, 225px);
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 22px #e3a44545);
+    animation: flotar 5s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.categoria {
+    font-size: clamp(10px, 1vw, 14px);
+    letter-spacing: 6px;
+    color: #c4a16a;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(26px, 7.4vw, 105px);
+    font-weight: 500;
+    letter-spacing: .045em;
+
+    background: linear-gradient(
+        110deg,
+        #886326 5%,
+        #d3ad66 25%,
+        #fff2c8 45%,
+        #e5c17c 55%,
+        #a87932 75%,
+        #f4d594 95%
+    );
+
+    background-size: 220% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 22px #d89a3638);
+    animation: brillo 8s linear infinite;
+}
+
+@keyframes brillo {
+    to { background-position: 220% center; }
+}
+
+.separador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 25px auto;
+    color: #edca82;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    width: min(200px, 25vw);
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d3a65b
+    );
+}
+
+.separador::after {
+    transform: rotate(180deg);
+}
+
+.diamante {
+    font-size: 20px;
+    text-shadow: 0 0 20px #ffb739;
+    animation: pulso 3s ease-in-out infinite;
+}
+
+@keyframes pulso {
+    50% {
+        opacity: .5;
+        transform: scale(.8);
+    }
+}
+
+.frase {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(24px, 3vw, 40px);
+    font-style: italic;
+    color: #f0dfbd;
+    margin: 20px 0;
+}
+
+.descripcion {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(18px, 1.6vw, 24px);
+    color: #b8aa91;
+    line-height: 1.6;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+/* BOTÓN */
+
+.boton {
+    display: inline-block;
+    position: relative;
+    margin-top: 42px;
+    padding: 17px 36px;
+    border: 1px solid #b78b45;
+    color: #e5ca90;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    background: #100d08aa;
+    transition: .4s;
+}
+
+.boton::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #b78b4535;
+    pointer-events: none;
+}
+
+.boton:hover {
+    background: #c48a2425;
+    color: #ffedc0;
+    box-shadow: 0 0 30px #c58c3038;
+    transform: translateY(-3px);
+}
+
+.lema {
+    margin-top: 65px;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #92764c;
+}
+
+@media(max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 12px 10px 20px;
+    }
+
+    header img {
+        width: 76px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .categoria {
+        letter-spacing: 3px;
+    }
+
+    .escena {
+        padding: 55px 15px;
+    }
+
+    .lema {
+        letter-spacing: 3px;
+    }
+
+    .boton {
+        padding: 17px 24px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+    #particulas {
+        display: none;
+    }
+}
+</style>
+</head>
+
 <body>
-<header class="site-header"><a class="brand" href="index.html" aria-label="NINGEN · Inicio"><img src="logo.webp" alt="NINGEN" width="110" height="86"></a><nav class="ningen-main-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="index.html#personajes">Personajes</a><a href="ranking.html">Ranking</a><a href="historia.html">Historia</a><a href="tienda.html" aria-current="page" class="active">Tienda</a><a href="descargar.html">Descargar</a></nav></header>
-<main>
-<section class="heading"><div><p class="eyebrow">DEL UNIVERSO A TUS MANOS</p><h1>Elige tu <em>leyenda.</em></h1></div><p>Doce personajes. Una colección.<br>Descubre cada figura desde todos sus ángulos.</p></section>
-<section class="showcase" aria-label="Explorador de figuras de colección">
-<div class="stage-wrap">
-<div class="stage" id="stage">
-<div class="backdrop" id="backdrop" aria-hidden="true"></div><div class="atmosphere" aria-hidden="true"></div>
-<div class="stage-top"><span class="eyebrow">COLECCIÓN NINGEN</span><span class="live-mark">VISTA 3D INTERACTIVA</span></div>
-<div class="pedestal" aria-hidden="true"></div>
-<model-viewer id="figure-viewer" camera-controls touch-action="none" disable-tap shadow-intensity="0.7" shadow-softness="0.9" exposure="1.15" environment-image="neutral" camera-orbit="0deg 75deg 110%" min-camera-orbit="auto 0deg 35%" max-camera-orbit="auto 180deg 300%" field-of-view="32deg" interaction-prompt="none" loading="eager" reveal="auto" alt="Figura 3D de NINGEN. Arrastra para girar; clic derecho y arrastre para desplazar. En celular, dos dedos para desplazar y pellizco para acercar."><div slot="progress-bar" class="load-message" id="load-message">Preparando tu figura…</div></model-viewer>
-<div class="viewer-error" id="viewer-error" hidden><p>No pudimos cargar la figura 3D.</p><button type="button" id="retry">Reintentar</button></div>
-<div class="stage-bottom"><div><span class="eyebrow" id="stage-subtitle">EL BOSQUE GUARDA SU PULSO</span><h2 id="stage-name">El Arquero</h2></div><span class="height-mark">12 <small>CM</small></span></div>
-<div class="corner tl" aria-hidden="true"></div><div class="corner tr" aria-hidden="true"></div><div class="corner bl" aria-hidden="true"></div><div class="corner br" aria-hidden="true"></div>
-</div>
-<div class="viewer-toolbar" aria-label="Controles del visor"><div class="orbit-buttons"><button type="button" data-view="front" title="Vista frontal">Frente</button><button type="button" data-view="back">Espalda</button><button type="button" data-view="top">Arriba</button><button type="button" data-view="bottom">Debajo</button></div><div class="tools"><button type="button" id="rotate" aria-pressed="false">Giro automático</button><button type="button" id="reset" aria-label="Restablecer cámara">Restablecer</button><button type="button" id="fullscreen">Ampliar</button></div></div>
-<p class="gesture-hint"><span class="mouse-help">Arrastra para girar · Clic derecho y arrastre para mover · Rueda para acercar.</span><span class="touch-help">Un dedo para girar · Dos dedos juntos para mover · Pellizca para acercar.</span><br>Usa «Restablecer» para centrar la figura. Desplázate por la página fuera del visor.</p>
-</div>
-<aside class="product" aria-labelledby="product-name"><p class="eyebrow">FIGURA DE COLECCIÓN · FABRICACIÓN POR ENCARGO</p><h2 id="product-name">El Arquero</h2><p class="product-lore" id="product-lore"></p><div class="price">$10.000 <span>CLP / unidad</span></div>
-<fieldset class="finishes"><legend>Elige tu acabado</legend><label class="finish white"><input type="radio" name="finish" value="blanco" checked><span class="swatch"></span>Blanco</label><label class="finish black"><input type="radio" name="finish" value="negro"><span class="swatch"></span>Negro</label></fieldset>
-<p class="finish-note">Vista 3D de la escultura para impresión. El acabado puede variar según la iluminación.</p>
-<dl class="details"><div><dt>Altura</dt><dd>12 cm</dd></div><div><dt>Material</dt><dd>Plástico · impresión 3D</dd></div><div><dt>Preparación del pedido</dt><dd>3 a 7 días hábiles desde la confirmación del pago</dd></div><div><dt>Despacho</dt><dd>Chilexpress desde Providencia. Se suma el tiempo de entrega del transportista.</dd></div></dl>
-<a class="contact-button" id="contact-seller" href="https://wa.me/56932332276" target="_blank" rel="noopener noreferrer">Contactar con vendedor</a><a class="email" href="mailto:honores.link@gmail.com">honores.link@gmail.com</a>
-<p class="shipping-note">El envío tiene costo adicional según destino. El pago de figura + envío en una sola compra estará disponible cuando terminemos de conectar la cotización.</p>
-</aside>
-</section>
-<section class="collection" aria-labelledby="collection-title"><div class="collection-heading"><div><p class="eyebrow">ENCUENTRA A TU PERSONAJE</p><h2 id="collection-title">La colección.</h2></div><p>Selecciona una figura para explorarla.</p></div><div class="character-grid" id="characters"></div></section>
-<section class="promise"><div><span class="eyebrow">TU FIGURA, A TU MANERA</span><h2>Blanco o negro.<br>El carácter permanece.</h2></div><p>Cada pieza representa un personaje de NINGEN. Explora el modelo, elige tu acabado y consúltanos por tu pedido.</p></section>
+
+<header>
+    <a href="index.html">
+        <img src="logo.webp" alt="NINGEN">
+    </a>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="index.html#personajes">Personajes</a>
+        <a href="ranking.html">Ranking</a>
+        <a href="historia.html">Historia</a>
+        <a href="tienda.html" class="active">Tienda</a>
+        <a href="descargar.html">Descargar</a>
+    </nav>
+</header>
+
+<main class="escena">
+
+    <div class="aura"></div>
+
+    <div class="circulo"></div>
+    <div class="circulo secundario"></div>
+
+    <canvas id="particulas"></canvas>
+
+    <div class="contenido">
+
+        <img class="logo" src="logo.webp" alt="NINGEN">
+
+        <p class="categoria">
+            COLECCIÓN OFICIAL
+        </p>
+
+        <h1>PRÓXIMAMENTE</h1>
+
+        <div class="separador">
+            <span class="diamante">◆</span>
+        </div>
+
+        <p class="frase">
+            Las leyendas pronto cruzarán el umbral.
+        </p>
+
+        <p class="descripcion">
+            La colección oficial de figuras NINGEN
+            está en preparación.
+        </p>
+
+        <a class="boton" href="index.html#personajes">
+            DESCUBRIR PERSONAJES
+        </a>
+
+        <p class="lema">
+            THE HISTORY IS WRONG
+        </p>
+
+    </div>
+
 </main>
-<footer><span>NINGEN · Cada movimiento cambia el destino.</span><a href="mailto:honores.link@gmail.com">Contacto</a></footer>
-<p class="sr-only" role="status" aria-live="polite" id="selection-status"></p>
-<noscript><p class="noscript">Activa JavaScript para explorar las figuras. Puedes escribirnos a honores.link@gmail.com.</p></noscript>
-</body></html>
+
+<script>
+const canvas = document.getElementById("particulas");
+const ctx = canvas.getContext("2d");
+
+let particulas = [];
+let ancho, alto;
+
+function ajustar() {
+    ancho = canvas.width = canvas.clientWidth;
+    alto = canvas.height = canvas.clientHeight;
+}
+
+function crearParticula(inicial = false) {
+    return {
+        x: Math.random() * ancho,
+        y: inicial ? Math.random() * alto : alto + 5,
+        radio: Math.random() * 1.7 + .3,
+        velocidad: Math.random() * .55 + .15,
+        opacidad: Math.random() * .65 + .15,
+        movimiento: Math.random() * .025,
+        fase: Math.random() * Math.PI * 2
+    };
+}
+
+function dibujar() {
+    ctx.clearRect(0, 0, ancho, alto);
+
+    for (const p of particulas) {
+        p.y -= p.velocidad;
+        p.fase += p.movimiento;
+        p.x += Math.sin(p.fase) * .2;
+
+        if (p.y < -5) {
+            Object.assign(p, crearParticula());
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(247,194,100,${p.opacidad})`;
+        ctx.shadowColor = "#efaa42";
+        ctx.shadowBlur = 7;
+        ctx.fill();
+    }
+
+    requestAnimationFrame(dibujar);
+}
+
+ajustar();
+
+particulas = Array.from(
+    {length: window.innerWidth < 700 ? 55 : 130},
+    () => crearParticula(true)
+);
+
+window.addEventListener("resize", ajustar);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    dibujar();
+}
+</script>
+
+</body>
+</html>
