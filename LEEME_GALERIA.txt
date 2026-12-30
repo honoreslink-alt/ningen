@@ -1,0 +1,21 @@
+NINGEN — Galería de habilidades: 12 personajes / 36 habilidades
+==============================================================
+1. Descomprime el ZIP en una carpeta nueva.
+2. Abre jugar.html con doble clic. No necesitas Godot, Oracle ni WebGL.
+3. Selecciona un personaje; aparece su splash art original.
+4. Pulsa Q, W o E (teclado o botones). Ambos paneles reproducen automáticamente
+   la animación 2D y una jugada real 3D. Al terminar vuelve al splash original.
+   El video derecho es un extracto recortado del juego, sin audio.
+5. Para GitHub Pages, copia jugar.html, habilidades.css, habilidades.js,
+   habilidades-datos.js y assets/habilidades/ a la raíz del repositorio web.
+   Si el menú de la página todavía no tiene Jugar, agrega este enlace:
+   <a href="jugar.html">Jugar</a>
+   No reemplaces index.html ni otros contenidos. No se modifica Godot ni Oracle.
+6. Hay 36 habilidades con 2D y 3D. Dos animaciones 2D se recuperaron de las
+   grabaciones reales: Licanray E y One For Pubi Q; resolución de origen menor.
+   Las variantes extra de Templario E cargada y Pubi E curación mantienen su
+   animación 2D, pero no se les asigna una grabación que no corresponda.
+7. La E del Profesor muestra el buff a La Verdad aliada. La descripción de
+   E de Tejedora está actualizada al robo de FD base de R145.
+8. La galería no está publicada todavía. Revisar créditos y permisos de recursos
+   antes de publicar.
