@@ -1,0 +1,13 @@
+NINGEN — créditos del entrenamiento web
+
+Figuras: renders de los modelos del proyecto NINGEN facilitados por Carlo Honores.
+No se distribuyen las mallas, rigs ni archivos FBX originales. Los modelos usados
+son las versiones R95, R96, R106, R115, R117, R118, R119b, R120c, R121e, R122d,
+R123 y R125b. Las ilustraciones y secuencias pertenecen al material de trabajo
+de NINGEN. El dibujo del muñeco es un recurso original para esta demo.
+
+Los avisos de atribución recuperados se conservan en esta carpeta.
+Véase también el registro de licencias del proyecto Godot. Antes de publicación
+pública, completar la procedencia/licencias pendientes de los modelos donantes
+de Profesor, Faker, Ogro, mitra y otros recursos indicados en los avisos.
+No usar esta demo como declaración de que las licencias están verificadas.

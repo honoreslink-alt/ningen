@@ -1,0 +1,20 @@
+NINGEN Monje V2 — prototipo de diseño, no integrado.
+Modelo base: Monje_V1_Final.blend de Monje_V1_Trabajo.zip, copia guardada.
+Archivo de usuario: input/bamboo_stick.glb (libfile_d1c42db5363881919a1d3bc3a98d5f6b).
+Desde la carpeta con ambos archivos y los scripts:
+blender -b Monje_V1_Final.blend --python rebuild_v2.py
+blender -b Monje_V2_Final.blend --python render_staff_v2.py
+Resultado: altura Monje 1,758 m; bastón 1,958 m, ancho máximo 39 mm.
+Bastón Bamboo Stick de robertsjadon03, CC BY:
+https://sketchfab.com/3d-models/bamboo-stick-d6327ed535ff49a5a67d693056b73616
+Malla original adaptada, material café y agarre doble con manos NINGEN.
+Túnica original TripoAI-user: conservar atribución detallada V1.
+La ropa se conserva en la pose aprobada; pesos provisionales.
+Túnica: Monk Robe by Tripo, TripoAI-user, Sketchfab:
+https://sketchfab.com/3d-models/monk-robe-by-tripo-ccf60b86290544e992cd9b15cfbf2f99
+Bastón: Bamboo Stick, robertsjadon03, Sketchfab:
+https://sketchfab.com/3d-models/bamboo-stick-d6327ed535ff49a5a67d693056b73616
+Fichas consultadas CC BY; conservar atribución y verificar licencia
+original antes de publicar. Cuerpo La_Verdad_Blanco y archivos de usuario.
+R118: malla horneada en la pose aprobada para evitar deformar las mangas.
+El modelo editable conserva el esqueleto para las futuras animaciones.

@@ -1,0 +1,14 @@
+NINGEN / Arquero 3D V6 / prototipo visual.
+Cuerpo: La_Verdad_Blanco.fbx, fuente entregada por Carlo Honores; escultura atlética V2 conservada.
+Pantalones y botas: Medieval Peasant Outfit Free, Red_Ilya, Sketchfab, CC Attribution (CC BY); adaptados y recoloreados.
+https://sketchfab.com/3d-models/medieval-peasant-outfit-free-e7aa183b848646558ceb3a3f449e344b
+Capa larga: cape.zip entregada por Carlo y reutilizada de Licanray; confirmar fuente y licencia original antes de publicación.
+Capucha y cuello: Accessory_Hood Cowl 001, collinsweeney, Sketchfab, CC Attribution (CC BY); ajustada y unida al objeto de capa original, misma tela verde musgo, pesos esqueléticos.
+https://sketchfab.com/3d-models/accessory-hood-cowl-001-9a6d8f8c1113444fb8504d758d032b38
+Arco: 04 Yumi, Polyy.AI, 3D Fantasy Bows Pack, CC0; malla original, reducción de polígonos, textura café inspirada por 07 Dragon-Rib Greatbow, adaptación al esqueleto. https://polyyai.itch.io/3d-fantasy-bows-pack
+Rig de 77 huesos. Prototipo visual, animaciones y exportación al juego pendientes.
+
+R115: integración del modelo y retarget de los siete clips FBX
+entregados por Carlo; composición de habilidades propia.
+Animaciones Mixamo: confirmar condiciones antes de publicar y no
+redistribuir los archivos fuente como un pack de activos independiente.

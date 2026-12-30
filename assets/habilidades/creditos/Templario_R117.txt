@@ -1,0 +1,14 @@
+NINGEN — Templario 3D V1. Prototipo visual editable, no instalado ni animado.
+Fuente: medieval crusader knight clad, AintDisplayin. Archivo GLB entregado por Carlo Honores.
+https://sketchfab.com/3d-models/medieval-crusader-knight-clad-bee0613121b94d15889272c36582e153
+Ficha consultada: CC BY (Creative Commons Attribution). Conservar atribución y verificar versión concreta de licencia antes de distribución comercial.
+Modificaciones: eliminación de capucha/casco, correa diagonal y faldones delanteros/bolso. Ajuste de superficie/textura del peto y reconstrucción de muslos/pantalones usando malla NINGEN. Se conserva la armadura, cuello y capa originales.
+Cabeza y anatomía: La_Verdad_Blanco.fbx, archivo suministrado por Carlo. Rig humanoide base, pesos provisionales adaptados para vista visual. Requiere revisión de deformaciones y animaciones antes de exportar al juego.
+
+V2: cruz latina granate restaurada en la capa; tres cortes diagonales reales en la malla con bordes de tela desgarrados. El resto del modelo V1 se conserva.
+
+R117: optimización de malla/textura y adaptación a Godot; conserva
+efectos, reloj y videos anteriores. Gestos compartidos reutilizados
+del rig previamente integrado y animaciones Q/W/E basadas en la
+coreografía anterior. Espada original de NINGEN se reutiliza del
+modelo ya instalado (no distribuida en el parche).

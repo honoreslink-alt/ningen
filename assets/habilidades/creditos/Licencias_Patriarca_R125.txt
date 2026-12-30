@@ -1,0 +1,11 @@
+NINGEN Patriarca V3e — prototipo editable.
+Cuerpo y rig: base original La Verdad (NINGEN).
+Mitra: https://sketchfab.com/3d-models/mitre-061eab3f358845169bcd2127559c8b9d (atribución/licencia exacta pendiente de verificación antes de lanzamiento).
+Capa: King in Royal Robes, Mint, CC0 — https://mint.gg/free-3d-models/king-in-royal-robes
+Túnica y botas: Anime Wuxia Swordsman, Mint, CC0 — https://mint.gg/free-3d-models/anime-wuxia-swordsman
+Libro: Ancient Spell Book, Mint, CC0 — https://mint.gg/free-3d-models/ancient-spell-book
+Cruz: Gothic Cross by W0lffrang — https://sketchfab.com/3d-models/gothic-cross-1a61013869e9440996f5c10d970c1511 (verificar licencia exacta y atribuir antes de lanzamiento).
+Palo: Bamboo Stick, donante previamente suministrado para Pubi; preservar licencia del original.
+Modificaciones: retopología de mangas, extracción, ajuste de rig, textura frontal cruz roja, hebilla, capa, libro y bastón unidos a manos. Prototipo aún no integrado en Godot.
+
+Capucha: Accessory_Hood Cowl 001 by collinsweeney, CC BY — https://sketchfab.com/3d-models/accessory-hood-cowl-001-9a6d8f8c1113444fb8504d758d032b38

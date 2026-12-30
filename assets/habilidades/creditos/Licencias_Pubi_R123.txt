@@ -1,0 +1,9 @@
+NINGEN — Pubi V9.
+Yellow Rubber Rain Boot, Mint, CC0: https://mint.gg/free-3d-models/yellow-rubber-rain-boot
+Plush Teddy Bear White, Mint, CC0: https://mint.gg/free-3d-models/plush-teddy-bear-white
+Bamboo Stick, robertsjadon03, CC BY: https://sketchfab.com/3d-models/bamboo-stick-d6327ed535ff49a5a67d693056b73616
+Fantasy Bard Character, Mint, CC0: https://mint.gg/free-3d-models/fantasy-bard-character
+Halfcape Soft, madsstensrud, CC BY: https://sketchfab.com/3d-models/halfcape-soft-c2a7e27288aa4c46b4ab910696eea112
+Cambios: recorte, proporciones, material, rig, reducción de malla.
+Cuerpo original y vestimenta adaptada NINGEN, Carlo Honores.
+Altura medida 0.69933 unidades, sin bastón. El factor .67 ya está aplicado al rig; no volver a reducir en Godot.

@@ -1,0 +1,11 @@
+La Tejedora V1, NINGEN.
+Vestido Goth Wedding Dress por Brian Trepanier (CMBC), licencia anunciada CC BY:
+https://sketchfab.com/3d-models/goth-wedding-dress-a548e866e826434ea95bb4b5dcc24c54
+Capucha seleccionada de Wanderer Hooded Cloak | Realistic 3D Model por BlendWear, licencia anunciada CC BY:
+https://sketchfab.com/3d-models/wanderer-hooded-cloak-realistic-3d-model-0ad374878759403699f80cbe5a584d88
+Pelo y manos extraídos del STL original de La Tejedora proporcionado por Carlo Honores.
+Cuello/rostro, recoloración y bordados adaptados para NINGEN.
+Guardar créditos y revisar licencias antes de distribución comercial.
+Diseño preliminar 3D; aún no integrado a Godot.
+
+Cabello: Long Wavy Brown Hair (With Bones), zHairezt, https://sketchfab.com/3d-models/long-wavy-brown-hair-with-bones-1bca5e80b12b49a3a3bcadb5ffce6aa8 ; ficha declara CC BY. Fuente FBX original aportada por Carlo, geometría y UV conservadas; recoloreado gris, adaptado a rostro. Verificar procedencia y licencias antes de publicar. Rostro y manos: recursos NINGEN.
