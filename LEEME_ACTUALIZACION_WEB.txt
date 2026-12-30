@@ -1,0 +1,9 @@
+NINGEN · Actualización de galería y menú
+Descomprime y sube todos los HTML, JS y CSS de este ZIP a la RAÍZ del repositorio, donde está index.html.
+No contiene assets: conserva los que ya subiste. No reemplaces ni borres la carpeta assets.
+Las 12 imágenes de assets/splashes ya estaban cargadas y coinciden con los archivos originales.
+El menú Jugar queda en Inicio/Personajes, Ranking, Historia (también móvil), Tienda, Descargar y fichas individuales.
+La descripción se muestra a la derecha, y la pasiva de cada personaje debajo de la animación.
+Se mantiene selección Q/W/E y reproducción 2D/3D de la versión anterior.
+Ranking: nueva estética coherente con la portada. Se conservan el script y las consultas Firebase actuales.
+IMPORTANTE: conserva la carpeta assets/splashes existente, contiene las 12 imágenes que usa la página.

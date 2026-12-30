@@ -18,8 +18,10 @@
   $("time").textContent=clock(t)+(duration?" / "+clock(duration):"");
  }
  function splashImage(){
-  const path=ROOT+"splashes/"+hero.id+".webp";$("splash").src=path;$("splash").alt="Splash art original de "+hero.name;
-  $("splash-wrap").style.setProperty("--splash-bg",'url("'+path+'")');
+  const img=$("splash"),id=hero.id,paths=["assets/splashes/"+id+".webp",ROOT+"splashes/"+id+".webp",ROOT+"retratos/"+hero.portrait];let n=0;
+  img.alt="Splash art original de "+hero.name;
+  const use=()=>{if(hero.id!==id)return;img.src=paths[n];$("splash-wrap").style.setProperty("--splash-bg",'url("'+paths[n]+'")')};
+  img.onerror=()=>{if(n<paths.length-1){n++;use()}};use();
  }
  function showSplash(){animation.hidden=true;$("splash-wrap").hidden=false;$("stage-key").textContent="SPLASH ART"}
  function showAnimation(){animation.hidden=false;$("splash-wrap").hidden=true;$("stage-key").textContent="HABILIDAD "+LETTERS[selected]}
@@ -44,6 +46,7 @@
   roster.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.hero===hero.id)));
   document.documentElement.style.setProperty("--hero",hero.color);drawSkills();
   $("hero-name").textContent=hero.name;$("hero-role").textContent=hero.role;
+  $("passive-name").textContent=hero.passive.name;$("passive-detail").textContent=hero.passive.detail;$("passive-description").textContent=hero.passive.description;
   $("detail-letter").textContent="✦";$("detail-key").textContent="LISTO PARA COMENZAR";$("skill-name").textContent="Elige Q, W o E";$("skill-summary").textContent="Pulsa una habilidad para ver cómo se ejecuta."; 
   $("skill-description").textContent="Selecciona una habilidad con el teclado o los botones de la izquierda.";
   $("skill-fe").hidden=true;$("variants").hidden=true;$("variants").replaceChildren();$("replay").disabled=true;
@@ -93,5 +96,6 @@
  $("replay").addEventListener("click",()=>{if(selected>=0){revision++;setupGameplay(hero.skills[selected],revision);playAnimation(revision)}});
  $("fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(screen.requestFullscreen)await screen.requestFullscreen();else if(!animation.hidden&&animation.webkitEnterFullscreen)animation.webkitEnterFullscreen();else $("stage-status").textContent="Tu navegador no permite pantalla completa."}catch(e){$("stage-status").textContent="No se pudo ampliar la pantalla."}});
  document.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||["INPUT","TEXTAREA","SELECT","VIDEO"].includes(e.target.tagName))return;const i=LETTERS.indexOf(e.key.toUpperCase());if(i>=0){e.preventDefault();chooseSkill(i)}});
- chooseHero(hero);
+ const requested=new URLSearchParams(location.search).get("personaje");
+ chooseHero(HEROES.find(h=>h.id===requested)||hero);
 })();

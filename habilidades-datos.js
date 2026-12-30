@@ -1,4 +1,4 @@
-/* Catálogo de habilidades: 12 personajes, 36 ejemplos de combate. */
+/* Catálogo R145: habilidades y pasivas del juego. */
 window.NINGEN_HEROES = [
   {
     "id": "arquero",
@@ -57,7 +57,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "ICTUM ELEVATTA",
+      "detail": "PASIVA",
+      "description": "Los aliados adyacentes, sin diagonales, ganan +1 FA."
+    }
   },
   {
     "id": "ogro",
@@ -116,7 +121,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "INDURATIO",
+      "detail": "PASIVA",
+      "description": "Recibe 100 menos de daño por cada ataque directo e indirecto recibido."
+    }
   },
   {
     "id": "templario",
@@ -194,7 +204,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "VOTUM ABSOLUTUM",
+      "detail": "PASIVA",
+      "description": "Al comenzar su turno, si no se movió desde su turno anterior, gana 1 FE y brilla suavemente. Puede superar el límite de cartas de 9 FE gracias a esta pasiva. No se activa al comenzar la partida."
+    }
   },
   {
     "id": "monje",
@@ -253,7 +268,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "CONTRA ICTUM",
+      "detail": "PASIVA",
+      "description": "Cada vez que recibe daño directo de un enemigo, ese enemigo recibe 100 de daño."
+    }
   },
   {
     "id": "verdad",
@@ -312,7 +332,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "PRAESENTIA ABSOLUTA",
+      "detail": "PASIVA · Alcance 6",
+      "description": "Anula una carta de cada tipo de bonificación de los enemigos dentro del aura, sin acumular dos auras. Si anula tu FF, puedes jugar otro para recuperar el bono. Al salir del aura o morir La Verdad conservas solo 1 FF. El borde gris solo lo ve su dueño. Los bonos se recuperan al salir del rango si el personaje sigue vivo."
+    }
   },
   {
     "id": "umbral",
@@ -371,7 +396,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "LIMITAE",
+      "detail": "PASIVA",
+      "description": "La frontera horizontal sigue al Umbral. Un enemigo pierde 200 PDV al cruzar de un lado al otro, incluso si la frontera se mueve. La propia fila es segura: llegar a ella o quedarse allí no causa daño. Contra el Ogro cada cruce quita 100 PDV. No afecta aliados."
+    }
   },
   {
     "id": "tejedora",
@@ -454,7 +484,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "FRACTAL DISSONANTIS",
+      "detail": "PASIVA",
+      "description": "Base: 6 FE y 3 FD renovados al comenzar la ronda. Un enemigo que active tu protección queda marcado con aura e hilo rosa visible para ambos equipos durante una ronda. Cada vez que le inflijas daño directo, recuperas 100 PV (hasta tu máximo) y ganas 2 FD sin límite de cartas. La marca no se consume al golpear. Todas tus acciones, incluidas Q y movimiento, se realizan exclusivamente en tu turno."
+    }
   },
   {
     "id": "licanray",
@@ -513,7 +548,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "Implacable",
+      "detail": "PASIVA",
+      "description": "Ignora Placable: los demás pagan +1 FD por cada paso que comienza pegado a un enemigo. Licanray paga solo el coste normal de movimiento."
+    }
   },
   {
     "id": "faker",
@@ -596,7 +636,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "VITA RESIDUAL",
+      "detail": "PASIVA",
+      "description": "La primera vez que debería morir, el cuerpo de Faker cae y permanece el zorro con 100 PDV. Una vez por partida."
+    }
   },
   {
     "id": "profesor",
@@ -655,7 +700,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "RATIO ABSOLUTA",
+      "detail": "PASIVA",
+      "description": "La primera habilidad del Profesor en cada turno propio cuesta 1 FE menos. Solo se aplica a él."
+    }
   },
   {
     "id": "patriarca",
@@ -714,7 +764,12 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "POTESTA DIVINA",
+      "detail": "PASIVA",
+      "description": "Los aliados reciben 100 menos de daño de aliados. Cuando un aliado ataca a otro aliado, el atacante se cura 200 PDV."
+    }
   },
   {
     "id": "pubi",
@@ -792,6 +847,11 @@ window.NINGEN_HEROES = [
           }
         ]
       }
-    ]
+    ],
+    "passive": {
+      "name": "RESONANTIA",
+      "detail": "PASIVA",
+      "description": "Al curar a un aliado (también a sí mismo), cura 100 PV a cada personaje adyacente ortogonal al objetivo, de cualquier equipo. No se encadena."
+    }
   }
 ];

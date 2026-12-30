@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NINGEN | Galería de habilidades</title>
 <meta name="description" content="Descubre las animaciones originales de las habilidades de NINGEN y sus jugadas en combate.">
-<link rel="stylesheet" href="habilidades.css?v=1">
-<script defer src="habilidades-datos.js?v=1"></script>
-<script defer src="habilidades.js?v=1"></script>
+<link rel="stylesheet" href="habilidades.css?v=2">
+<script defer src="habilidades-datos.js?v=2"></script>
+<script defer src="habilidades.js?v=2"></script>
 </head>
 <body>
 <header class="site-header">
@@ -25,18 +25,20 @@
    <div id="skills" class="skills" aria-label="Habilidades"></div>
    <p class="key-hint">También puedes pulsar <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></p>
   </aside>
-  <section class="cinema panel" aria-labelledby="skill-name">
+  <section class="cinema panel" aria-labelledby="hero-name">
    <div class="cinema-head"><div><p class="eyebrow">03 / ANIMACIÓN ORIGINAL</p><h2><span id="hero-name">Arquero</span> <span class="hero-separator">·</span> <span id="hero-role">Tirador</span></h2></div><span class="badge"><i></i> 2D</span></div>
    <div class="screen" id="screen">
     <div class="frame-ornament" aria-hidden="true"></div>
-    <div class="splash-wrap" id="splash-wrap"><img id="splash" src="assets/habilidades/splashes/arquero.webp" alt="Splash art original del Arquero"></div>
+    <div class="splash-wrap" id="splash-wrap"><img id="splash" src="assets/splashes/arquero.webp" alt="Splash art original del Arquero"></div>
     <video id="animation" preload="none" playsinline hidden aria-label="Animación de habilidad 2D"></video>
     <div class="stage-tag">NINGEN <span>·</span> <b id="stage-key">SPLASH ART</b></div>
     <div class="stage-status" id="stage-status" aria-live="polite"></div>
    </div>
    <div class="video-bar"><button id="replay" class="ghost-action" type="button" title="Repetir animación" disabled>↻ <span>Repetir</span></button><div class="progress-line" role="progressbar" aria-label="Progreso de animación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div><span id="time" class="time">0:00</span><button class="ghost-action" id="fullscreen" type="button" title="Pantalla completa">⛶ <span>Ampliar</span></button></div>
-   <div id="variants" class="variants" hidden aria-label="Variantes de la habilidad"></div><div class="detail"><span class="letter" id="detail-letter">✦</span><div class="detail-copy"><p class="eyebrow" id="detail-key">LISTO PARA COMENZAR</p><h3 id="skill-name">Elige Q, W o E</h3><p id="skill-summary"></p></div><span class="detail-fe" id="skill-fe" hidden></span></div>
-   <p class="description" id="skill-description"></p>
+   <div id="variants" class="variants" hidden aria-label="Variantes de la habilidad"></div><section class="passive-card" aria-labelledby="passive-name">
+    <div class="passive-emblem" aria-hidden="true">✦</div>
+    <div class="passive-content"><p class="eyebrow">PASIVA DEL PERSONAJE</p><h3 id="passive-name"></h3><p class="passive-detail" id="passive-detail"></p><p id="passive-description" class="passive-description"></p></div>
+   </section>
   </section>
   <aside class="gameplay panel" aria-labelledby="game-title">
    <div class="panel-title game-head"><div><p class="eyebrow">04 / EN COMBATE</p><h2 id="game-title">Jugabilidad</h2></div><span class="badge badge-3d"><i></i> 3D</span></div>
@@ -51,7 +53,8 @@
    </div>
    <div class="game-copy"><p class="eyebrow">EN PARTIDA REAL</p><h3 id="game-skill">Arquero</h3><p id="game-status" role="status">Selecciona una habilidad para ver su ejecución real en el tablero 3D.</p></div>
    <div id="game-list" class="game-list" aria-label="Videos disponibles" hidden></div>
-   <div class="game-note"><span>✦</span><p>De la animación al combate.<br><strong>El mismo poder, otra perspectiva.</strong></p></div>
+   <section class="skill-information" aria-labelledby="skill-name"><div class="detail"><span class="letter" id="detail-letter">✦</span><div class="detail-copy"><p class="eyebrow" id="detail-key">LISTO PARA COMENZAR</p><h3 id="skill-name">Elige Q, W o E</h3><p id="skill-summary"></p></div><span class="detail-fe" id="skill-fe" hidden></span></div>
+   <p class="description" id="skill-description"></p></section>
   </aside>
  </div>
  <footer class="gallery-footer"><span>NINGEN <span class="sep">/</span> Cada movimiento cambia el destino.</span><span>Animaciones del juego · <a href="assets/habilidades/creditos/LEEME.txt">Créditos</a></span></footer>

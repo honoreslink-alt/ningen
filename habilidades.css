@@ -20,3 +20,51 @@ main{max-width:1588px;margin:auto;padding:26px 28px 16px}.heading{display:flex;j
 @media(max-width:680px){.roster{max-height:210px}.roster-hint{margin-top:5px}}
 .splash-wrap{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#08090d}.splash-wrap:before{content:"";position:absolute;inset:-5%;background-image:var(--splash-bg);background-size:cover;background-position:center 38%;filter:blur(23px) brightness(.38) saturate(.9);transform:scale(1.09)}.splash-wrap:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 65px 16px #05080c91;pointer-events:none}.splash-wrap img{position:relative;z-index:1;height:100%;max-width:100%;object-fit:contain;box-shadow:0 0 45px #0009}.screen .frame-ornament{z-index:3}.screen .stage-tag,.screen .stage-status{z-index:4}.screen video{z-index:2}.stage-tag b{font-size:10px;letter-spacing:.1em}.screen video[hidden]{display:none}.ghost-action:disabled{opacity:.38}.screen:fullscreen .splash-wrap img{height:100vh}
 .splash-wrap img{position:absolute;inset:0;width:100%;height:100%;max-width:none;min-width:0;min-height:0;object-fit:contain;box-shadow:none}
+
+/* Pantalla amplia, texto legible y panel de combate con información. */
+main{max-width:none;width:100%;padding:22px clamp(16px,2.2vw,44px) 18px}
+.site-header{padding:0 clamp(16px,2.2vw,44px)}
+.site-header nav a{font-size:15px}
+.heading{margin-bottom:16px}
+.heading h1{font-size:clamp(38px,3vw,62px)}
+.heading>div>p:last-child{font-size:16px}
+.eyebrow{font-size:12px}
+.panel-title h2,.cinema-head h2{font-size:24px}
+.hero-separator,#hero-role{font-size:15px}
+.badge{font-size:13px}
+.gallery{gap:18px}
+.selection,.cinema,.gameplay{padding:18px}
+.hero-btn{height:65px;grid-template-columns:61px 1fr 14px;gap:12px}
+.hero-btn img{width:61px;height:63px}
+.hero-btn strong{font-size:17px}
+.hero-btn small{font-size:13px}
+.roster{max-height:clamp(360px,48vh,550px)}
+.roster-hint,.key-hint{font-size:12px}
+.skill-btn{min-height:62px;grid-template-columns:42px minmax(0,1fr) auto}
+.skill-btn>span:first-child{width:41px;height:41px;font-size:25px}
+.skill-btn strong,.skill-btn small,.skill-btn .skill-cost{font-size:13px}
+.screen{aspect-ratio:auto;height:clamp(390px,62vh,820px)}
+.screen:fullscreen{height:100vh;width:100vw}
+.game-screen{aspect-ratio:4/3}
+.game-copy{padding:12px 0 5px}
+.game-copy h3{font-size:23px}
+.game-copy p:last-child{font-size:14px;line-height:1.45;margin:5px 0}
+.game-list{padding:8px 0}
+.game-list button{font-size:14px;padding:10px 12px}
+.skill-information{margin-top:13px;padding-top:14px;border-top:1px solid #d0b37846}
+.skill-information .detail{margin:0}
+.detail-copy h3{font-size:clamp(19px,1.35vw,28px);overflow-wrap:anywhere}
+.detail-copy>p:last-child{font-size:13px;line-height:1.5}
+.detail-fe{font-size:15px}
+.description,.passive-description{color:#e0e3e4;font-size:16px;line-height:1.55;margin:12px 0 0}
+.passive-card{display:flex;gap:14px;align-items:flex-start;margin-top:17px;padding:16px 18px;background:linear-gradient(135deg,#28251a,#13191e 58%);border:1px solid #d0b37855;border-radius:7px}
+.passive-emblem{display:grid;place-items:center;flex:0 0 48px;height:48px;font-size:31px;color:var(--gold-light);border-radius:5px;background:#30281b;border:1px solid #bda16b70}
+.passive-content{min-width:0;flex:1}
+.passive-content h3{font:600 25px/1.15 Georgia,serif;color:var(--gold-light);margin:5px 0}
+.passive-detail{font-size:12px;color:#c9be9c;margin:3px 0}
+.passive-description{margin:7px 0 0}
+.variants button{font-size:13px;padding:7px 11px}
+@media(min-width:1100px){.gallery{grid-template-columns:clamp(260px,16vw,340px) minmax(0,1.45fr) minmax(0,1fr)}}
+@media(min-width:1100px) and (max-height:800px){.screen{height:clamp(330px,58vh,500px)}.roster{max-height:315px}}
+@media(max-width:1099px) and (min-width:681px){.gallery{grid-template-columns:245px minmax(0,1fr)}.gameplay{grid-column:2}.screen{height:clamp(350px,56vh,580px)}.hero-btn strong{font-size:14px}.skill-btn strong,.skill-btn small,.skill-btn .skill-cost{font-size:11px}}
+@media(max-width:680px){main{padding:15px 10px}.site-header{padding:12px 14px}.site-header nav a{font-size:12px}.heading h1{font-size:36px}.heading>div>p:last-child{font-size:14px}.eyebrow{font-size:10px}.gallery{gap:12px}.selection,.cinema,.gameplay{padding:12px}.roster{max-height:245px}.hero-btn{height:53px;grid-template-columns:41px 1fr 7px;gap:7px}.hero-btn img{width:41px;height:51px}.hero-btn strong{font-size:13px}.hero-btn small{font-size:10px}.skill-btn{min-height:56px;grid-template-columns:25px minmax(0,1fr);gap:5px}.skill-btn>span:first-child{width:25px;height:25px;font-size:15px}.skill-btn strong,.skill-btn small{font-size:10px}.screen{height:auto;aspect-ratio:4/3}.panel-title h2,.cinema-head h2{font-size:21px}.description,.passive-description{font-size:14px}.passive-card{padding:12px;gap:10px}.passive-content h3{font-size:20px}.passive-emblem{flex-basis:36px;height:36px;font-size:24px}.detail-copy h3{font-size:20px}}
