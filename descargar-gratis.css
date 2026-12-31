@@ -1,0 +1,11 @@
+/* Se conserva la imagen y el botón original. Este panel sólo aparece en descarga. */
+#estado.placeholder{padding:clamp(26px,5vw,72px) max(5%,24px);min-height:0;text-align:center}
+#estado h1{margin:0 0 18px;font-size:clamp(34px,5vw,58px)}
+.download-kicker{color:#d5ae73;letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin:0 0 14px}
+#download-status{color:#e2bb7a;max-width:700px;margin:24px auto;line-height:1.6}
+.download-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0}
+.download-actions .btn{font:inherit;cursor:pointer;max-width:100%;text-align:center}
+#download-main:not([hidden]){display:inline-flex;justify-content:center;align-items:center;background:#b68b50;color:#0d170e;border:1px solid #ecd2a0;padding:14px 22px;font-weight:700}
+.download-checksum{font-size:12px;overflow-wrap:anywhere;word-break:break-word;color:#b6b9a6}
+#estado [hidden]{display:none!important}
+@media(max-width:650px){.download-actions{flex-direction:column}.download-actions .btn{width:100%;max-width:350px}.download .hot{min-height:40px}.download-checksum code{font-size:11px}}
