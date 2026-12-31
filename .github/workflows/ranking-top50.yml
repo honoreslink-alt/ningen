@@ -1,0 +1,41 @@
+name: Actualizar Top 50 NINGEN
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: ningen-ranking-top50
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtener exactamente 50 jugadores como máximo
+        run: python3 scripts/publicar_ranking.py "$RUNNER_TEMP/ranking-top50.json"
+      - name: Publicar un único snapshot sin tocar la rama de la web
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=refs/heads/ranking-cache
+          # Sólo una rama exclusiva de caché, no cambia ni crea commits en main.
+          current="$(git ls-remote --heads origin "$branch")"
+          previous="$(printf '%s' "$current" | cut -f1)"
+          if [[ -n "$previous" ]]; then
+            git fetch --depth=1 --no-tags origin "$branch"
+            [[ "$(git rev-parse FETCH_HEAD)" == "$previous" ]]
+            if [[ "$(git ls-tree -r --name-only FETCH_HEAD)" != "ranking-top50.json" ]]; then
+              echo "La rama ranking-cache contiene archivos ajenos; se conserva intacta."
+              exit 1
+            fi
+            git show FETCH_HEAD:ranking-top50.json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("schema")==1 and isinstance(d.get("players"),list) and len(d["players"])<=50'
+          fi
+          export GIT_AUTHOR_NAME='ningen-ranking[bot]' GIT_AUTHOR_EMAIL='ningen-ranking[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          blob=$(git hash-object -w "$RUNNER_TEMP/ranking-top50.json")
+          tree=$(printf '100644 blob %s\tranking-top50.json\n' "$blob" | git mktree)
+          commit=$(echo 'Actualizar snapshot Top 50 NINGEN' | git commit-tree "$tree")
+          git push --force-with-lease="$branch:$previous" origin "$commit:$branch"
