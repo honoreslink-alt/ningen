@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-02T09:45:19.704643Z",
+  "players": [
+    {
+      "number": 0,
+      "nick": "TIGERSAN",
+      "faction": "sigma",
+      "liga": 4,
+      "division": 3,
+      "ladder": 19,
+      "puntos": 90,
+      "victorias": 142,
+      "derrotas": 68,
+      "camino": "celestial"
+    },
+    {
+      "number": 1,
+      "nick": "Admin Koarz",
+      "faction": "delta",
+      "liga": 0,
+      "division": 0,
+      "ladder": 0,
+      "puntos": 15,
+      "victorias": 1,
+      "derrotas": 1
+    }
+  ]
+}
